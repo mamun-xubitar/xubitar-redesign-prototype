@@ -13,10 +13,18 @@ blue appears only where AI is shown.
 | Home (landing page) | `index.html#/` |
 | Shopify App & Store Development (service page template) | `index.html#/services/shopify-app-development` |
 | AI Agents & Automation | `index.html#/services/ai-agents-automation` |
-| Work (portfolio + case studies) | `index.html#/work` |
+| Work (portfolio) | `index.html#/work` |
+| Case studies (index) | `index.html#/case-studies` |
+| Case study: Shopify bundles app | `index.html#/case-studies/bundles-app` |
+| Case study: AI product studio | `index.html#/case-studies/ai-product-studio` |
+| Case study: Supplier catalogue importer | `index.html#/case-studies/catalogue-importer` |
+| Case study: Multi-store order hub | `index.html#/case-studies/order-hub` |
 
-Links to pages outside this round (About, Our Apps, other service pages, case study pages)
-show a short note instead of navigating. "Book a 15-min call" opens a stand-in for the
+Work is the visual portfolio. Case studies are separate pages that tell one project's
+story in depth: problem, what we built, how, results and the client's words (brief §8.3).
+
+Links to pages outside this round (About, Our Apps, other service pages, portfolio item
+pages) show a short note instead of navigating. "Book a 15-min call" opens a stand-in for the
 Calendly popup. The Chat button shows the live chat / WhatsApp / email menu.
 
 Portfolio images are CSS mock-ups, not real screenshots. Numbers, quotes, support plan

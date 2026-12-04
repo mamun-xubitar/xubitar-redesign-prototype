@@ -210,9 +210,9 @@ const STEPS=[
 const secHead=(eb,title,text="",o={})=>`<div class="sec-head ${o.center?"center":""} rv"><span class="eyebrow ${o.c||""}">${eb}</span><h2 class="h2">${title}</h2>${text?`<p class="lead">${text}</p>`:""}</div>`;
 const bookBtn=(label="Book a 15-min call",cls="btn-primary")=>`<button class="btn ${cls}" data-book>${ic("cal")}${label}</button>`;
 const device=(m)=>`<div class="device"><div class="device-screen">${m()}</div><div class="device-base"></div></div>`;
-const tile=(w,i=0)=>`<a class="tile rv" style="--i:${i%3}" href="#" data-nr="Project pages (portfolio item / case study) are in the next review round." data-cat="${w.cat.join(" ")}">
-  <div class="cover">${device(w.mock)}${w.live?`<span class="live"><i></i>${w.live}</span>`:""}${w.soon?`<span class="live"><i style="background:#E0A93A"></i>${w.soon}</span>`:""}</div>
-  <div class="tile-meta"><div class="tags">${w.tags.map(t=>`<span class="tg ${t[1]}">${t[0]}</span>`).join("")}</div><h3>${w.t}${ic("arrowUR")}</h3><p>${w.d}</p></div></a>`;
+const tile=(w,i=0)=>{const cs=caseOf(w.id);return `<a class="tile rv" style="--i:${i%3}" ${cs?`href="#/case-studies/${cs.slug}"`:`href="#" data-nr="Portfolio item pages are in the next review round."`} data-cat="${w.cat.join(" ")}">
+  <div class="cover">${device(w.mock)}${cs?`<span class="cs-badge">${ic("file")}Case study</span>`:""}${w.live?`<span class="live"><i></i>${w.live}</span>`:""}${w.soon?`<span class="live"><i style="background:#E0A93A"></i>${w.soon}</span>`:""}</div>
+  <div class="tile-meta"><div class="tags">${w.tags.map(t=>`<span class="tg ${t[1]}">${t[0]}</span>`).join("")}</div><h3>${w.t}${ic("arrowUR")}</h3><p>${w.d}</p></div></a>`;};
 
 const stepsBlock=()=>`<div class="steps rv" data-steps><div class="steps-line"><i></i></div>${STEPS.map((s,i)=>`<div class="step"><div class="n">0${i+1}</div><h4>${s[0]}</h4><dl><div><dt>You</dt><dd>${s[1]}</dd></div><div><dt>We</dt><dd>${s[2]}</dd></div><div><dt>You get</dt><dd class="get"${s[4]?" data-ph":""}>${s[3]}</dd></div></dl></div>`).join("")}</div>`;
 
@@ -238,6 +238,7 @@ function header(){
       </div></div>
     <a class="nav-link" data-nav="ai" href="#/services/ai-agents-automation">AI Agents <span class="dot"></span></a>
     <a class="nav-link" data-nav="work" href="#/work">Work</a>
+    <a class="nav-link" data-nav="cases" href="#/case-studies">Case studies</a>
     <a class="nav-link" href="#" data-nr="The Our Apps page is in the next review round.">Our Apps</a>
     <a class="nav-link" href="#" data-nr="The About page is in the next review round.">About</a>
   </nav>
@@ -251,6 +252,7 @@ function header(){
     <a class="mi" href="#/services/ai-agents-automation">AI Agents ${ic("chevR")}</a>
     <div class="sub">${SERVICES.slice(2).map(s=>`<a href="#" data-nr="In the next review round.">${s.name}</a>`).join("")}</div>
     <a class="mi" href="#/work">Work ${ic("chevR")}</a>
+    <a class="mi" href="#/case-studies">Case studies ${ic("chevR")}</a>
     <a class="mi" href="#" data-nr="In the next review round.">Our Apps ${ic("chevR")}</a>
     <a class="mi" href="#" data-nr="In the next review round.">About ${ic("chevR")}</a>
     <div class="mcta">${bookBtn("Book a 15-min call","btn-primary btn-lg")}<a class="btn btn-outline btn-lg" href="mailto:support@xubitar.com">${ic("mail")}support@xubitar.com</a></div>
@@ -262,7 +264,7 @@ function footer(){
   return `<footer class="ftr"><div class="wrap">
   <div class="ftr-grid">
    ${col("Services",SERVICES.map(s=>`<li><a href="${s.route?`#/services/${s.slug}`:"#"}" ${s.route?"":nr}>${s.short||s.name}</a></li>`))}
-   ${col("Case studies",[["Shopify bundles app"],["AI product studio"],["Catalogue importer"],["Multi-store order hub"],["Performance","soon"],["Analytics","soon"]].map(c=>`<li><a href="#" ${nr}>${c[0]}${c[1]?`<span class="soon">Soon</span>`:""}</a></li>`))}
+   ${col("Case studies",[["Shopify bundles app","bundles-app"],["AI product studio","ai-product-studio"],["Catalogue importer","catalogue-importer"],["Multi-store order hub","order-hub"],["Performance"],["Analytics"]].map(c=>c[1]?`<li><a href="#/case-studies/${c[1]}">${c[0]}</a></li>`:`<li><a href="#" data-nr="No case study yet for this service (open question Q9).">${c[0]}<span class="soon">Soon</span></a></li>`))}
    ${col("Company",[`<li><a href="#" ${nr}>About</a></li>`,`<li><a href="#" ${nr}>Careers</a></li>`,`<li><a href="#" data-nr="The Blog link appears once the first 3 posts are published (phase 2).">Blog<span class="soon">Soon</span></a></li>`,`<li><a href="#" ${nr}>Contact</a></li>`])}
    ${col("Contact",[`<li><a href="mailto:support@xubitar.com">support@xubitar.com</a></li>`,`<li><a href="#" data-nr="WhatsApp number pending (Q7).">WhatsApp</a></li>`,`<li><a href="#" data-book>Book a 15-min call</a></li>`,`<li><a href="#" ${nr} data-ph>Dhaka, Bangladesh</a></li>`])}
    ${col("Legal",[`<li><a href="#" ${nr}>Privacy policy</a></li>`,`<li><a href="#" ${nr}>Terms</a></li>`,`<li><a href="#" ${nr}>Cookie settings</a></li>`])}
@@ -491,7 +493,7 @@ function pageShopify(){
         <div><dt>Solution</dt><dd>An embedded admin app, a Shopify Function that applies discounts at checkout, and a theme app extension on the product page.</dd></div>
         <div class="res"><dt>Result</dt><dd data-ph>Average order value up 18% on stores using bundles ${PH("Unverified")}</dd></div>
       </dl>
-      <a class="arrow-link" href="#" data-nr="Case study pages are in the next review round.">Read the case study ${ic("arrow")}</a></div>
+      <a class="arrow-link" href="#/case-studies/bundles-app">Read the case study ${ic("arrow")}</a></div>
   </div>
 </div></section>
 
@@ -589,7 +591,7 @@ function pageAI(){
         <div><dt>Solution</dt><dd>An AI studio that syncs products from Shopify, generates images and SEO copy, and lets the team approve each result.</dd></div>
         <div class="res"><dt>Result</dt><dd data-ph style="color:var(--blue)">Copy and SEO fields rewritten for the full active catalogue ${PH("To confirm")}</dd></div>
       </dl>
-      <a class="arrow-link blue" href="#" data-nr="Case study pages are in the next review round.">Read the case study ${ic("arrow")}</a></div>
+      <a class="arrow-link blue" href="#/case-studies/ai-product-studio">Read the case study ${ic("arrow")}</a></div>
   </div>
 </div></section>
 
@@ -601,16 +603,90 @@ function pageAI(){
 ${ctaBand("See what an AI agent could do for your store.","Book a 15-minute demo. We’ll show a working agent and tell you honestly whether it fits.","Book a 15-min AI demo")}`;
 }
 
-/* ---------------------------------------------------------------- Work page */
+/* ---------------------------------------------------------------- extra mock-ups for case studies */
+const mkCost=()=>mk(adm("Product Studio",`
+  <div class="m-t">AI spend &amp; approvals <span class="m-chip">This month</span></div>
+  <div class="m-kpis" style="margin-top:.7em">${kpi("Images generated","1,840")}${kpi("Copy rewritten","612")}${kpi("Approved first pass","94%")}</div>
+  <div class="m-card"><div style="font-size:.62em;color:#6B7077">Daily AI spend</div><div class="m-bars">${[38,52,46,70,58,82,64,90,72,55,66,84,60,76].map(h=>`<i style="height:${h}%;background:#2950FF"></i>`).join("")}</div></div>`,"PS"));
+const mkOrders=()=>mk(adm("Order Hub",`
+  <div class="m-t">Today’s orders <span class="m-btn">Export</span></div>
+  <div class="m-card">${tbl("1fr 1.4fr 1.4fr 1.3fr",["Order","Store","Stage","Shopify"],[
+    ["<b>#1042</b>","Store A",'<i class="bdg n">Picking</i>','<i class="bdg n">Pending</i>'],
+    ["<b>#1043</b>","Store C",'<i class="bdg a">Decorating</i>','<i class="bdg n">Pending</i>'],
+    ["<b>#1038</b>","Store B",'<i class="bdg">Packed</i>','<i class="bdg n">Pending</i>'],
+    ["<b>#1031</b>","Store D",'<i class="bdg">Shipped</i>','<i class="bdg">Synced</i>'],
+    ["<b>#1029</b>","Store A",'<i class="bdg">Shipped</i>','<i class="bdg">Synced</i>']])}</div>`,"OH"));
+const mkMapping=()=>mk(adm("Catalogue Sync",`
+  <div class="m-t">Map supplier fields <span class="m-btn g">Save mapping</span></div>
+  <div class="m-card">${tbl("1.4fr .3fr 1.5fr 1fr",["Supplier field","","Shopify field","Status"],[
+    ["<b>item_desc</b>","→","Title",'<i class="bdg">Mapped</i>'],
+    ["<b>rrp_price</b>","→","Variant price",'<i class="bdg">Mapped</i>'],
+    ["<b>colour_code</b>","→","Option 1 · Colour",'<i class="bdg">Mapped</i>'],
+    ["<b>size_range</b>","→","Option 2 · Size",'<i class="bdg a">Review</i>'],
+    ["<b>img_urls</b>","→","Product media",'<i class="bdg">Mapped</i>']])}</div>`,"PS"));
+
+/* ---------------------------------------------------------------- case study data (brief Appendix A, results are samples) */
+const CASES=[
+  {slug:"bundles-app",tile:"bundles",short:"Bundles app",svc:"Shopify App & Store Development",tc:"g",acc:"g",svcRoute:"#/services/shopify-app-development",
+   svcText:"Custom and public Shopify apps, Functions and checkout extensions.",
+   title:"Quantity breaks and mix-and-match bundles, without theme hacks.",
+   summary:"An embedded Shopify admin app, a checkout Function and a theme app extension that help merchants sell more in every order.",
+   client:"Shopify merchants",industry:"Shopify app",timeline:"12 weeks",
+   problem:"We want ‘buy more, save more’ and mix-and-match bundles without slow theme hacks or fragile scripts.",who:"Merchant request · Shopify apparel store",
+   built:[["apps","Embedded admin app","Merchants create, style and track bundles inside Shopify admin, with analytics."],["code","Shopify Function","Discounts are applied at checkout by Shopify itself, so they stay fast and reliable."],["layers","Theme app extension","The offer shows on the product page as a block merchants can place and style."]],
+   hero:mkBundles,shots:[[mkBundlesAdmin,"The bundle manager in Shopify admin"],[mkBundles,"The offer on the product page"]],
+   tools:["React Router","Shopify Functions","Theme app extensions","Shopify Admin GraphQL API","MySQL"],
+   phases:[["Discovery and scope","Weeks 1–2"],["Admin app and data model","Weeks 3–6"],["Function and theme extension","Weeks 7–10"],["Testing and launch","Weeks 11–12"]],
+   big:["+18%","average order value on stores using bundles"],more:["Merchants build bundles without a developer","Discounts run at checkout, with no theme code to maintain"],
+   quote:["Bundles set up in minutes, and checkout just works.","Founder","Shopify apparel brand"]},
+  {slug:"ai-product-studio",tile:"ai-studio",short:"AI product studio",svc:"AI Agents & Automation",tc:"b",acc:"b",svcRoute:"#/services/ai-agents-automation",
+   svcText:"AI agents and automation that do real work, with a person in control.",
+   title:"AI product images and SEO copy for a whole catalogue.",
+   summary:"An internal AI studio that syncs products from Shopify, creates images and copy, and lets the team approve every result.",
+   client:"Australian headwear brand",industry:"Fashion accessories",timeline:"8 weeks",
+   problem:"Hundreds of products had thin descriptions and plain photos, and writing them by hand would take months.",who:"Ecommerce manager · Australian headwear brand",
+   built:[["img","Studio and moodboard images","Product images are generated from the brand’s own photos, in the brand’s style."],["file","SEO titles and copy","Titles, descriptions and product copy are written in the brand’s voice."],["user","Human approval","The team reviews each result before it goes back to Shopify. A dashboard tracks AI spend."]],
+   hero:mkStudio,shots:[[mkStudio,"Review and approve each result"],[mkCost,"AI spend and approval dashboard"]],
+   tools:["Next.js","OpenAI image and text models","Shopify Admin GraphQL API","Background workers"],
+   phases:[["Discovery and brand voice","Weeks 1–2"],["Sync and generation","Weeks 3–5"],["Review flow and cost dashboard","Weeks 6–7"],["Launch","Week 8"]],
+   big:["Full catalogue","copy and SEO fields rewritten for every active product"],more:["The team approves before anything goes live","AI spend visible in one dashboard"],
+   quote:["We review and approve; the studio does the heavy lifting.","Ecommerce manager","Australian headwear brand"]},
+  {slug:"catalogue-importer",tile:"importer",short:"Catalogue importer",svc:"App & API Integrations",tc:"n",acc:"g",svcRoute:null,
+   svcText:"ERP, CRM, 3PL and marketplace connections that keep data in sync.",
+   title:"Supplier catalogues uploaded to several Shopify stores automatically.",
+   summary:"An admin app that turns any supplier file or feed into one product format and publishes it to every connected store.",
+   client:"Promotional products and apparel retailer",industry:"Promotional products",timeline:"10 weeks",
+   problem:"Every supplier sends product data in a different format, and updating three stores by hand takes days.",who:"Operations manager · Promotional products retailer",
+   built:[["file","Any supplier format","Files and API feeds are imported and mapped into one clean product format."],["store","Several stores at once","One upload publishes to all connected Shopify stores."],["clock","Background job worker","Long imports run in the background, with progress you can watch."]],
+   hero:mkImporter,shots:[[mkImporter,"Supplier imports and progress"],[mkMapping,"Mapping supplier fields to Shopify"]],
+   tools:["Next.js","PostgreSQL with Prisma","Shopify Admin GraphQL API","Background job queue"],
+   phases:[["Discovery and field audit","Weeks 1–2"],["Import pipeline","Weeks 3–6"],["Multi-store publishing","Weeks 7–9"],["Testing and launch","Week 10"]],
+   big:["< 1 hour","for a catalogue update that used to take 3 days"],more:["Adding a supplier is a setting, not a project","The same product format in every store"],
+   quote:["Adding a new supplier is now a setting, not a project.","Operations manager","Promotional products retailer"]},
+  {slug:"order-hub",tile:"order-hub",short:"Multi-store order hub",svc:"Custom Software",tc:"n",acc:"g",svcRoute:null,
+   svcText:"Web apps, internal tools, dashboards and MVPs built around your team.",
+   title:"One order queue for a supplier selling through several Shopify stores.",
+   summary:"An operations system that publishes one catalogue to partner stores and pulls every order into a single queue.",
+   client:"Australian headwear and apparel decoration supplier",industry:"Apparel supply",timeline:"14 weeks",
+   problem:"Orders arrive in several stores, and we copy them into spreadsheets to decide what to pick, print and ship.",who:"Operations lead · Australian apparel supplier",
+   built:[["layers","One hub catalogue","Products are published once and pushed to every partner Shopify store."],["box","A single order queue","Orders from all stores land in one place, ready to allocate, pick, decorate and pack."],["users","Seven roles","Each team member sees only their part of the work. Fulfilment is confirmed back to Shopify."]],
+   hero:mkOrderHub,shots:[[mkOrderHub,"The order queue, by stage"],[mkOrders,"Orders and Shopify sync status"]],
+   tools:["Next.js","PostgreSQL with Prisma","Shopify Admin GraphQL API","Webhooks","Background workers"],
+   phases:[["Discovery and scope","Weeks 1–2"],["Catalogue and order sync","Weeks 3–7"],["Fulfilment flow and roles","Weeks 8–12"],["Testing and launch","Weeks 13–14"]],
+   big:["~12 hours","of manual order handling saved every week"],more:["No orders missed between stores","Each role sees what to do next"],
+   quote:["Every order from every store is in one place, and the team knows exactly what to do next.","Operations lead","Australian apparel supplier"]},
+];
+const caseOf=id=>CASES.find(c=>c.tile===id);
+
+/* ---------------------------------------------------------------- Work page (portfolio only) */
 function pageWork(){
   const cats=[["all","All work"],["shopify","Shopify"],["ai","AI"],["integrations","Integrations"],["custom","Custom software"]];
   const count=c=>c==="all"?WORK.length-1:WORK.slice(1).filter(w=>w.cat.includes(c)).length;
-  const cs=[["Shopify App & Store Development","Quantity breaks and mix-and-match bundles as a Shopify app","Shopify Function · theme app extension","g"],["AI Agents & Automation","AI product images and SEO copy for a headwear brand","OpenAI · Shopify Admin API","b"],["App & API Integrations","Supplier catalogues uploaded to several Shopify stores","GraphQL · background jobs","n"],["Custom Software","One order queue for a supplier selling through several stores","Next.js · PostgreSQL · webhooks","n"],["Performance Optimisation","Case study coming",""],["Analytics & Reporting","Case study coming",""]];
   const x=W("xpreorder");
   return `
 <section class="p-hero" style="padding-bottom:72px"><div class="wrap">
   <nav class="crumbs rv" aria-label="Breadcrumb"><a href="#/">Home</a>${ic("chevR")}<span>Work</span></nav>
-  <div style="max-width:820px"><span class="eyebrow rv">Work</span><h1 class="h1 rv" style="--i:1;margin-top:20px">Shopify apps, AI tools and systems we’ve shipped.</h1><p class="lead rv" style="--i:2;margin-top:22px;max-width:620px">Real projects, shown as they look. Client names appear only with permission.</p></div>
+  <div style="max-width:820px"><span class="eyebrow rv">Work</span><h1 class="h1 rv" style="--i:1;margin-top:20px">Shopify apps, AI tools and systems we’ve shipped.</h1><p class="lead rv" style="--i:2;margin-top:22px;max-width:620px">Our portfolio: real projects, shown as they look. Client names appear only with permission.</p></div>
 </div></section>
 
 <section style="padding-bottom:40px"><div class="wrap">
@@ -624,12 +700,118 @@ function pageWork(){
   <div class="work-grid" id="wg">${WORK.slice(1).map((w,i)=>tile(w,i)).join("")}</div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="sec-row">${secHead("Case studies","One problem, one solution, one result. Per service.","The full story behind a project: what the client needed, what we built and what changed.")}</div>
-  <div class="cs-list rv">${cs.map(c=>`<a class="cs-li ${c[2]?"":"missing"}" href="#" data-nr="${c[2]?"Case study pages are in the next review round.":"No case study yet for this service (open question Q9)."}"><span class="sv"><span class="tg ${c[3]||"n"}">${c[0]}</span></span><span><h4>${c[1]}</h4>${c[2]?`<p>${c[2]}</p>`:""}</span><span class="st">${c[2]?`Results ${PH("To confirm")}<span class="ph-off"></span>`:"In planning"}</span><span class="go">${ic("arrow")}</span></a>`).join("")}</div>
-</div></section>
+<section class="sec s-md"><div class="wrap"><div class="cs-band rv">
+  <div><span class="eyebrow">Case studies</span><h3>Want the full story behind a project?</h3><p>Projects marked “Case study” have their own page: the client’s problem, what we built and what changed.</p></div>
+  <a class="btn btn-dark btn-lg" href="#/case-studies">Read the case studies ${ic("arrow")}</a>
+</div></div></section>
 
 ${ctaBand("Have a project like these?","Tell us about it in a 15-minute call. You’ll know quickly whether we’re the right team.")}`;
+}
+
+/* ---------------------------------------------------------------- Case studies index */
+function pageCases(){
+  const f=CASES[0], rest=CASES.slice(1);
+  const card=(c,i)=>`<a class="csc rv" style="--i:${i%2}" href="#/case-studies/${c.slug}">
+    <div class="cover ${c.acc==="b"?"b":""}">${device(c.hero)}</div>
+    <div class="csc-body"><div class="tags"><span class="tg ${c.tc}">${c.svc}</span></div><h3>${c.title}</h3><p>${c.problem}</p>
+      <div class="csc-res"><span><b>${c.big[0]}</b>${c.big[1]}</span><span class="go">${ic("arrow")}</span></div></div></a>`;
+  return `
+<section class="p-hero" style="padding-bottom:72px"><div class="wrap">
+  <nav class="crumbs rv" aria-label="Breadcrumb"><a href="#/">Home</a>${ic("chevR")}<span>Case studies</span></nav>
+  <div style="max-width:820px"><span class="eyebrow rv">Case studies</span><h1 class="h1 rv" style="--i:1;margin-top:20px">The problem, what we built, and what changed.</h1><p class="lead rv" style="--i:2;margin-top:22px;max-width:640px">One in-depth story for each service. Client names appear only with permission.</p></div>
+</div></section>
+
+<section style="padding-bottom:28px"><div class="wrap">
+  <a class="cs csf rv" href="#/case-studies/${f.slug}">
+    <div class="cs-vis">${device(f.hero)}</div>
+    <div class="cs-body"><span class="label">Featured · ${f.svc}</span><h3>${f.title}</h3>
+      <dl class="cs-flow"><div><dt>Problem</dt><dd>“${f.problem}”</dd></div><div><dt>Built</dt><dd>${f.summary}</dd></div><div class="res"><dt>Result</dt><dd>${f.big[0]} ${f.big[1]}</dd></div></dl>
+      <span class="arrow-link">Read the case study ${ic("arrow")}</span></div>
+  </a>
+</div></section>
+
+<section class="sec s-md"><div class="wrap">
+  <div class="csc-grid">${rest.map(card).join("")}
+    <div class="csc soon rv" style="--i:1"><span class="eyebrow">Coming next</span><h3>More stories on the way</h3>
+      <div class="soon-row"><span class="dd-ic">${ic("gauge")}</span><div><b>Performance Optimisation</b><small>Case study in planning</small></div></div>
+      <div class="soon-row"><span class="dd-ic">${ic("chart")}</span><div><b>Analytics &amp; Reporting</b><small>Case study in planning</small></div></div>
+    </div>
+  </div>
+  <p class="note-bar rv">${ic("info")}Prototype note: timelines, results and quotes are sample figures until each client confirms them.</p>
+</div></section>
+
+<section class="sec s-sm bg-surface"><div class="wrap"><div class="cs-band rv" style="background:#fff">
+  <div><span class="eyebrow">Work</span><h3>Looking for the portfolio?</h3><p>See every app, tool and system we’ve shipped, shown as it looks.</p></div>
+  <a class="btn btn-dark btn-lg" href="#/work">See our work ${ic("arrow")}</a>
+</div></div></section>
+
+${ctaBand("Have a problem like these?","Tell us about it in a 15-minute call. You’ll know quickly whether we can help.")}`;
+}
+
+/* ---------------------------------------------------------------- Case study detail (brief §8.3) */
+function pageCase(c){
+  const nx=CASES[(CASES.indexOf(c)+1)%CASES.length];
+  const svcLink=c.svcRoute?`href="${c.svcRoute}"`:`href="#" data-nr="This service page uses the same template as the Shopify page. It is in the next review round."`;
+  return `<div class="csp ${c.acc==="b"?"b":""}">
+<section class="p-hero cs-hero"><div class="wrap">
+  <nav class="crumbs rv" aria-label="Breadcrumb"><a href="#/">Home</a>${ic("chevR")}<a href="#/case-studies">Case studies</a>${ic("chevR")}<span>${c.short}</span></nav>
+  <div class="cs-head">
+    <div class="tags rv"><span class="tg ${c.tc}">${c.svc}</span><span class="tg n">Case study</span></div>
+    <h1 class="h1 rv" style="--i:1">${c.title}</h1>
+    <p class="lead rv" style="--i:2">${c.summary}</p>
+  </div>
+  <dl class="cs-meta rv">
+    <div><dt>Client</dt><dd>${c.client}</dd></div>
+    <div><dt>Industry</dt><dd>${c.industry}</dd></div>
+    <div><dt>Service</dt><dd><a class="ul" ${svcLink}>${c.svc}</a></dd></div>
+    <div><dt>Timeline</dt><dd>${c.timeline}</dd></div>
+  </dl>
+  <div class="vis-panel ${c.acc==="b"?"b":""} cs-cover rv">${device(c.hero)}</div>
+</div></section>
+
+<section class="sec s-md"><div class="wrap cs-two">
+  <div class="rv"><span class="eyebrow">The problem</span></div>
+  <div class="rv" style="--i:1"><p class="cs-big">${c.problem}</p><p class="cs-attr">${c.who}</p></div>
+</div></section>
+
+<section class="sec bg-surface"><div class="wrap">
+  ${secHead("What we built","Three parts, one working system.","")}
+  <div class="cs-feats">${c.built.map((b,i)=>`<div class="cs-feat rv" style="--i:${i}"><span class="ic">${ic(b[0])}</span><span class="n">0${i+1}</span><h4>${b[1]}</h4><p>${b[2]}</p></div>`).join("")}</div>
+  <div class="cs-shots">${c.shots.map((s,i)=>`<figure class="cs-shot rv" style="--i:${i}"><div class="browser">${s[0]()}</div><figcaption>${ic("eye")}${s[1]}</figcaption></figure>`).join("")}</div>
+</div></section>
+
+<section class="sec s-md"><div class="wrap cs-two">
+  <div class="rv"><span class="eyebrow">How we built it</span></div>
+  <div class="cs-how rv" style="--i:1">
+    <div><h4>Built with</h4><div class="stack">${c.tools.map(t=>`<span>${t}</span>`).join("")}</div></div>
+    <div><h4>Timeline · ${c.timeline}</h4><div class="phases">${c.phases.map(p=>`<div class="phase"><i></i><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div></div>
+  </div>
+</div></section>
+
+<section class="sec bg-ink"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow light">Results</span><h2 class="h2">What changed.</h2></div>
+  <div class="res-grid">
+    <div class="res-big rv"><b>${c.big[0]}</b><span>${c.big[1]}</span></div>
+    <div class="res-list">${c.more.map((m,i)=>`<div class="res-item rv" style="--i:${i+1}"><span class="ic">${ic("check")}</span>${m}</div>`).join("")}</div>
+  </div>
+  <p class="note-bar rv">${ic("info")}Prototype note: results are sample figures until confirmed with the client and backed by data.</p>
+</div></section>
+
+<section class="sec"><div class="wrap"><figure class="cs-quote rv">
+  <blockquote>“${c.quote[0]}”</blockquote>
+  <figcaption class="who"><i></i><span><b>${c.quote[1]}</b><span>${c.quote[2]}</span></span></figcaption>
+</figure></div></section>
+
+<section class="sec s-md bg-surface"><div class="wrap">
+  <div class="cs-next">
+    <a class="nx rv" href="#/case-studies/${nx.slug}"><small>Next case study</small><h3>${nx.title}</h3><span class="arrow-link">Read it ${ic("arrow")}</span></a>
+    <a class="nx alt rv" style="--i:1" ${svcLink}><small>Related service</small><h3>${c.svc}</h3><p>${c.svcText}</p><span class="arrow-link">Explore the service ${ic("arrow")}</span></a>
+  </div>
+  <p style="margin-top:28px"><a class="arrow-link ink" href="#/case-studies">${ic("chevL")}All case studies</a></p>
+</div></section>
+
+${ctaBand("Have a similar problem?","Book a 15-minute call. You’ll get a straight answer on whether we can help.")}
+</div>`;
 }
 
 /* ---------------------------------------------------------------- booking modal + fab + review bar */
@@ -663,14 +845,17 @@ function chrome(){
 }
 
 /* ================================================================ ROUTER + BEHAVIOUR */
-const ROUTES={"/":["home",pageHome,"Xubitar · Shopify apps and AI agents, built for your store"],"/services/shopify-app-development":["shopify",pageShopify,"Shopify App & Store Development · Xubitar"],"/services/ai-agents-automation":["ai",pageAI,"AI Agents & Automation · Xubitar"],"/work":["work",pageWork,"Work · Xubitar"]};
+const ROUTES={"/":["home",pageHome,"Xubitar · Shopify apps and AI agents, built for your store"],"/services/shopify-app-development":["shopify",pageShopify,"Shopify App & Store Development · Xubitar"],"/services/ai-agents-automation":["ai",pageAI,"AI Agents & Automation · Xubitar"],"/work":["work",pageWork,"Work · Xubitar"],"/case-studies":["cases",pageCases,"Case studies · Xubitar"]};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 let io;
 
 function render(){
   const path=(location.hash.replace(/^#/,"")||"/").split("?")[0];
-  if(!ROUTES[path]){ if(!/^\/?$/.test(path)&&location.hash.startsWith("#/")){ location.hash="#/"; } return; }
-  const [key,fn,title]=ROUTES[path];
+  let route=ROUTES[path];
+  const m=path.match(/^\/case-studies\/([\w-]+)$/), cs=m&&CASES.find(c=>c.slug===m[1]);
+  if(cs) route=["cases",()=>pageCase(cs),cs.short+" case study · Xubitar"];
+  if(!route){ if(!/^\/?$/.test(path)&&location.hash.startsWith("#/")){ location.hash="#/"; } return; }
+  const [key,fn,title]=route;
   $("#app").innerHTML=fn();
   document.title=title;
   window.scrollTo(0,0);
