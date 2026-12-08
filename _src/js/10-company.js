@@ -205,9 +205,8 @@ ${pageHead("Contact","Tell us what your store needs.","Fill in the short form, b
       <div class="cf-p">
         <div class="two"><div class="fld"><label for="c-n">Name</label><input id="c-n" required autocomplete="name"></div><div class="fld"><label for="c-e">Work email</label><input id="c-e" type="email" required autocomplete="email"></div></div>
         <div class="two"><div class="fld"><label for="c-c">Company</label><input id="c-c" autocomplete="organization"></div><div class="fld"><label for="c-w">Website or Shopify store</label><input id="c-w" placeholder="yourstore.com"></div></div>
-        <div class="fld"><label for="c-s">Service needed</label><select id="c-s">${svc.map(s=>`<option>${s}</option>`).join("")}</select></div>
+        <div class="two"><div class="fld"><label for="c-s">Service needed</label><select id="c-s">${svc.map(s=>`<option>${s}</option>`).join("")}</select></div><div class="fld"><label for="c-wa">WhatsApp number</label><input id="c-wa" type="tel" placeholder="+61 …" autocomplete="tel"></div></div>
         <div class="fld"><label for="c-m">What do you need?</label><textarea id="c-m" placeholder="For example: a bundle feature, an AI support bot, a slow store…"></textarea></div>
-        <div class="fld"><label for="c-wa">WhatsApp number <span class="opt">Optional</span></label><input id="c-wa" type="tel" placeholder="+61 …"></div>
         <div class="cf-send"><button class="btn btn-primary btn-lg" type="submit">Send message ${ic("send")}</button><small class="muted">Protected by Cloudflare Turnstile. We use your details only to reply. <a class="ul" href="#/privacy">Privacy policy</a></small></div>
       </div>
     </form>
