@@ -39,7 +39,8 @@ function pageAbout(){
 
 <section class="sec s-md"><div class="wrap ab-office">
   <div class="rv"><span class="eyebrow">Where we are</span><h2 class="h2" style="margin-top:16px">Dhaka, Bangladesh. Working in your time zone.</h2><p class="lead" style="margin-top:18px">Our hours overlap with Australia and Europe every day, and with the US in the morning.</p></div>
-  <div class="office rv" style="--i:1" data-ph><div class="row">${ic("pin")}<span><b>Office</b>Dhaka, Bangladesh (address to confirm)</span></div><div class="row">${ic("clock")}<span><b>Hours</b>Sunday–Thursday, 10:00–19:00 (GMT+6)</span></div><div class="row">${ic("mail")}<span><b>Email</b>support@xubitar.com</span></div><a class="btn btn-dark" href="#/contact">Contact us ${ic("arrow")}</a></div>
+  <div class="office rv" style="--i:1">${/* Office row, add back when the address is confirmed:
+      <div class="row">${ic("pin")}<span><b>Office</b>Dhaka, Bangladesh (address to confirm)</span></div> */""}<div class="row">${ic("clock")}<span><b>Hours</b>${localHours()}</span></div><div class="row">${ic("mail")}<span><b>Email</b>support@xubitar.com</span></div><a class="btn btn-dark" href="#/contact">Contact us ${ic("arrow")}</a></div>
 </div></section>
 
 ${ctaBand()}`;
@@ -354,14 +355,15 @@ ${pageHead("Contact","Contact our team.","Message us on WhatsApp, send an email,
         <div class="cf-send"><button class="btn btn-primary btn-lg" type="submit">Send message ${ic("send")}</button><small class="muted">Protected by Cloudflare Turnstile. We use your details only to reply. <a class="ul" href="#/privacy">Privacy policy</a></small></div>
       </div>
     </form>
-    <div class="cf-done"><span class="ok">${ic("check")}</span><h3>Thanks, we’ve got it.</h3><p>A person will reply within one business day ${PH()}. Want to skip the wait?</p>${bookBtn("Book a free call now")}</div>
+    <div class="cf-done"><span class="ok">${ic("check")}</span><h3>Thanks, we’ve got it.</h3><p>A person will reply within a few hours. Want to skip the wait?</p>${bookBtn("Book a free call now")}</div>
   </div>
   <aside class="cside">
     <button class="cbox main rv" data-book><span class="ic">${ic("cal")}</span><span><b>Book a free call</b><small>Pick a time · Google Meet</small></span>${ic("arrow")}</button>
     <a class="cbox rv" href="#" data-nr="WhatsApp opens wa.me/&lt;number&gt; with a prefilled message. Number pending (Q7)."><span class="ic wa">${brand("whatsapp","",false)}</span><span><b>WhatsApp</b><small data-ph>${K.whatsapp} ${PH()}</small></span>${ic("arrow")}</a>
     <button class="cbox rv" data-tawk><span class="ic tk">${ic("msg")}<i class="pulse" aria-hidden="true"></i></span><span><b>Live chat</b><small>Chat with a person now</small></span>${ic("arrow")}</button>
     <a class="cbox rv" href="mailto:support@xubitar.com"><span class="ic">${ic("mail")}</span><span><b>Email us</b><small>${K.email}</small></span>${ic("arrow")}</a>
-    <div class="office rv" data-ph><div class="row">${ic("pin")}<span><b>Office</b>Dhaka, Bangladesh</span></div><div class="row">${ic("clock")}<span><b>Hours</b>Sunday–Thursday, 10:00–19:00 Dhaka time</span></div><div class="row">${ic("info")}<span><b>Reply time</b>Within one business day</span></div></div>
+    <div class="office rv">${/* Office row, add back when the address is confirmed:
+      <div class="row">${ic("pin")}<span><b>Office</b>Dhaka, Bangladesh</span></div> */""}<div class="row">${ic("clock")}<span><b>Hours</b>${localHours()}</span></div><div class="row">${ic("info")}<span><b>Reply time</b>Within a few hours</span></div></div>
   </aside>
 </div></section>`;
 }
@@ -370,7 +372,7 @@ ${pageHead("Contact","Contact our team.","Message us on WhatsApp, send an email,
 function pageLegal(k){
   const L=C.legal[k];
   const body=k==="cookies"
-    ?`<p class="lede">${L.intro}</p><div class="ck-list">${L.cats.map((c,i)=>`<div class="ck"><div><h2 id="s${i}">${c[0]}</h2><p>${c[1]}</p></div><label class="sw"><input type="checkbox" ${c[2]?"checked disabled":""} aria-label="${c[0]} cookies"><span></span></label></div>`).join("")}</div>
+    ?`<p class="lede">${L.intro}</p><div class="ck-list">${L.cats.map((c,i)=>`<div class="ck"><div><h2 id="s${i}">${c[0]}</h2><p>${c[1]}</p></div><label class="sw"><input type="checkbox" data-k="${ckId(c[0])}" ${c[2]?"checked disabled":""} aria-label="${c[0]} cookies"><span></span></label></div>`).join("")}</div>
       <div class="btns" style="margin-top:28px"><button class="btn btn-primary" data-ck="save">Save my choices</button><button class="btn btn-outline" data-ck="all">Accept all</button><button class="btn btn-outline" data-ck="none">Necessary only</button></div>`
     :`<p class="lede">${L.intro}</p>${L.secs.map((s,i)=>`<h2 id="s${i}">${i+1}. ${s[0]}</h2><p>${s[1]}</p>`).join("")}`;
   const toc=k==="cookies"?L.cats.map((c,i)=>[`s${i}`,c[0]]):L.secs.map((s,i)=>[`s${i}`,s[0]]);

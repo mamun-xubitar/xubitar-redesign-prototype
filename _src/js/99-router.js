@@ -45,7 +45,7 @@ function render(){
   document.title=title;
   $$("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===key));
   closeMenus();
-  initReveal(); initAITabs(); initTrack(); initFilters(); initCarousel(); initQuotes(); initHero(); initContact(); initCombo(); initCount(); fitMocks($("#app"));
+  initReveal(); initAITabs(); initTrack(); initFilters(); initCarousel(); initQuotes(); initHero(); initContact(); initCombo(); initCount(); fitMocks($("#app")); syncCookieBoxes();
   if(anchor&&$("#"+anchor)) setTimeout(()=>$("#"+anchor).scrollIntoView({behavior:"smooth"}),60); else window.scrollTo(0,0);
 }
 
@@ -222,6 +222,24 @@ function fitMocks(root=document){$$(".mk",root).forEach(m=>{if(m.dataset.fit)ret
 
 /* ---------------------------------------------------------------- shared UI */
 let toastT;
+/* cookie consent: the bar shows on the first visit only. The choice is kept in localStorage (xb-consent) and
+   read again by the Cookie settings page. Nothing optional is on until the visitor says so. */
+const CK_KEY="xb-consent";
+const ckId=n=>n.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
+function getConsent(){try{return JSON.parse(localStorage.getItem(CK_KEY));}catch(e){return null;}}
+function saveConsent(on){
+  const v={ts:Date.now()};
+  C.legal.cookies.cats.forEach(c=>{const k=ckId(c[0]);v[k]=!!c[2]||!!on[k];});
+  try{localStorage.setItem(CK_KEY,JSON.stringify(v));}catch(e){}
+  hideCookieBar(); syncCookieBoxes();
+}
+function ckBoxes(root){return $$("input[data-k]:not([disabled])",root);}
+function ckRead(root){const o={};ckBoxes(root).forEach(b=>o[b.dataset.k]=b.checked);return o;}
+function syncCookieBoxes(){const v=getConsent()||{};ckBoxes(document).forEach(b=>b.checked=!!v[b.dataset.k]);}
+function placeCookieBar(){const b=$("#ckbar");if(b.classList.contains("on"))document.body.style.setProperty("--ck-h",b.offsetHeight+"px");}
+function showCookieBar(){const b=$("#ckbar");b.setAttribute("aria-hidden","false");b.classList.add("on");document.body.classList.add("ck-open");placeCookieBar();}
+function hideCookieBar(){const b=$("#ckbar");b.classList.remove("on","custom");b.setAttribute("aria-hidden","true");document.body.classList.remove("ck-open");document.body.style.removeProperty("--ck-h");}
+
 function toast(msg){const t=$("#toast");$("span",t).innerHTML=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3600);}
 function closeMega(except){$$(".mdd").forEach(d=>{if(d!==except){d.classList.remove("open");$(".nav-link",d).setAttribute("aria-expanded","false");}});if(!$(".mdd.open"))document.body.classList.remove("mega-open");}
 function closeMenus(){
@@ -272,6 +290,9 @@ function boot(){
   document.body.insertAdjacentHTML("afterbegin",header()+`<div class="mega-scrim" aria-hidden="true"></div>`);
   document.body.insertAdjacentHTML("beforeend",footer()+chrome());
   initMega();fitMocks();
+  /* prototype: the bar shows on every load so it can always be reviewed. The real site shows it only when no choice is stored (see getConsent). */
+  setTimeout(showCookieBar,500);
+  addEventListener("resize",placeCookieBar);
   addEventListener("resize",fitVideo); window.visualViewport&&visualViewport.addEventListener("resize",fitVideo);
 
   document.addEventListener("click",e=>{
@@ -291,7 +312,11 @@ function boot(){
     const fb=e.target.closest("[data-fab]"); if(fb){const o=$("#fab").classList.toggle("open");$("#fab-btn").setAttribute("aria-expanded",String(o));return;}
     if(!e.target.closest("#fab")) $("#fab").classList.remove("open");
     const cp=e.target.closest("[data-cap]"); if(cp){const c=CAPS[cp.dataset.cap],im=$("#pdp-img");$$("[data-cap]").forEach(x=>{x.classList.toggle("on",x===cp);x.setAttribute("aria-pressed",String(x===cp));});im.classList.remove("swap");void im.offsetWidth;im.innerHTML=cap(c[1],c[2]);im.classList.add("swap");$("#cap-name").textContent=c[0];return;}
-    const ck=e.target.closest("[data-ck]"); if(ck){const boxes=$$(".ck input:not([disabled])");if(ck.dataset.ck==="all")boxes.forEach(b=>b.checked=true);if(ck.dataset.ck==="none")boxes.forEach(b=>b.checked=false);toast("Cookie choices saved (prototype).");return;}
+    const ck=e.target.closest("[data-ck]"); if(ck){const boxes=$$(".ck input:not([disabled])");if(ck.dataset.ck==="all")boxes.forEach(b=>b.checked=true);if(ck.dataset.ck==="none")boxes.forEach(b=>b.checked=false);saveConsent(ckRead($(".ck-list")));toast("Cookie choices saved.");return;}
+    const kb=e.target.closest("[data-ckb]"); if(kb){const bar=$("#ckbar"),a=kb.dataset.ckb;
+      if(a==="custom"){bar.classList.add("custom");kb.setAttribute("aria-expanded","true");placeCookieBar();$(".ckb-opts input:not([disabled])",bar).focus();return;}
+      if(a==="all")ckBoxes(bar).forEach(b=>b.checked=true);if(a==="none")ckBoxes(bar).forEach(b=>b.checked=false);
+      saveConsent(ckRead(bar));return;}
     const day=e.target.closest("[data-day]"); if(day){$$(".cal button").forEach(x=>x.classList.toggle("sel",x===day));const d=day.dataset.day;const dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][(+d+1)%7];$("#slots").innerHTML=`<span class="sd">${dn}, Dec ${d}</span>`+["10:00","10:30","11:00","14:00","14:30","15:30","16:00"].map(t=>`<button class="slot" data-slot="${dn}, Dec ${d} · ${t}">${t}</button>`).join("");return;}
     const sl=e.target.closest("[data-slot]"); if(sl){$("#bk").classList.add("bk-step2");$("#bk-when").textContent=sl.dataset.slot;$("#bk-h").textContent="Enter details";setTimeout(()=>$("#bk-n").focus(),30);return;}
     const ina=e.target.closest('a[href^="#"]:not([href^="#/"])'); if(ina&&ina.getAttribute("href").length>1){e.preventDefault();const t=$(ina.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return;}

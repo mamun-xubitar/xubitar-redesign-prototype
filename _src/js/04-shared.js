@@ -31,7 +31,7 @@ const ctaBand=(title="Tell us what your store needs.",text="A short free call is
   <div class="cta-opts">
     <button class="cta-opt main" data-book><span class="ic">${ic("cal")}</span><span style="text-align:left"><b>${cta}</b><small>Pick a time that suits you · Google Meet</small></span>${ic("arrow","go")}</button>
     <a class="cta-opt" href="#" data-nr="WhatsApp opens wa.me/&lt;number&gt; with a prefilled message. Number pending (Q7)."><span class="ic wa">${brand("whatsapp","",false)}</span><span><b>WhatsApp</b><small>Message the team directly</small></span>${ic("arrow","go")}</a>
-    <a class="cta-opt" href="mailto:support@xubitar.com"><span class="ic">${ic("mail")}</span><span><b>support@xubitar.com</b><small>We reply within one business day ${PH()}</small></span>${ic("arrow","go")}</a>
+    <a class="cta-opt" href="mailto:support@xubitar.com"><span class="ic">${ic("mail")}</span><span><b>support@xubitar.com</b><small>We reply within a few hours</small></span>${ic("arrow","go")}</a>
   </div></div></div></section>`;
 
 /* big numbers; whole counts animate up when they scroll into view. Values come from content.json (admin panel later) */
@@ -42,6 +42,22 @@ const faqBlock=(list)=>`<div class="faq rv">${list.map((f,i)=>`<details${i===0?"
 const crumbs=(items)=>`<nav class="crumbs rv" aria-label="Breadcrumb"><a href="#/">Home</a>${items.map((c,i)=>`${ic("chevR")}${i===items.length-1||!c[1]?`<span>${c[0]}</span>`:`<a href="${c[1]}">${c[0]}</a>`}`).join("")}</nav>`;
 const pageHead=(eb,title,lead,cr,o={})=>`<section class="p-hero ${o.cls||""}" style="padding-bottom:${o.pb||72}px"><div class="wrap">${crumbs(cr)}
   <div class="ph-head"><span class="eyebrow ${o.c||""} rv">${eb}</span><h1 class="h1 rv" style="--i:1;margin-top:20px">${title}</h1>${lead?`<p class="lead rv" style="--i:2;margin-top:22px">${lead}</p>`:""}${o.extra||""}</div></div></section>`;
+
+/* office hours: Monday to Friday, 10:00-19:00 in Dhaka (UTC+6), shown in the visitor's own time zone with the zone named.
+   The admin panel will hold the base hours; this converts them in the browser. */
+function localHours(){
+  const base="Monday–Friday, 10:00–19:00 Dhaka time (GMT+6)";
+  try{
+    const n=new Date(), at=h=>new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),h-6,0));
+    const a=at(10), b=at(19);
+    const tf=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const df=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit"});
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+    const off=(new Intl.DateTimeFormat("en-GB",{timeZoneName:"shortOffset"}).formatToParts(a).find(p=>p.type==="timeZoneName")||{}).value||"";
+    const next=df.format(b)!==df.format(a)?" (next day)":"";
+    return `Monday–Friday, ${tf.format(a)}–${tf.format(b)}${next}<small class="tzn">Shown in your time zone: ${tz.replace(/_/g," ")}${off?` (${off})`:""}</small>`;
+  }catch(e){return base;}
+}
 
 /* ---------------------------------------------------------------- header with mega menus */
 /* menu items for the nav: the AI overview page stays, but isn't listed in the menus */
@@ -56,7 +72,7 @@ const megaServices=()=>`<div class="mega" id="mm-services" role="region" aria-la
   </aside></div>
   <div class="mega-foot"><span>${ic("info")}Not sure which service you need?</span><button class="arrow-link" data-book>Book a free call ${ic("arrow")}</button></div></div>`;
 const megaCases=()=>`<div class="mega" id="mm-cases" role="region" aria-label="Case studies"><div class="mega-in mega-cases">
-  ${CASES.map(c=>`<a class="mcase" href="#/case-studies/${c.slug}"><div class="mc-cov ${c.acc==="b"?"b":""}"><div class="browser">${c.hero()}</div></div><span class="tg ${c.tc}">${c.svcShort||c.svc}</span><b>${c.short}</b><small>${c.big[0]} ${c.big[1]}</small></a>`).join("")}
+  ${CASES.slice(0,4).map(c=>`<a class="mcase" href="#/case-studies/${c.slug}"><div class="mc-cov ${c.acc==="b"?"b":""}"><div class="browser">${c.hero()}</div></div><span class="tg ${c.tc}">${c.svcShort||c.svc}</span><b>${c.short}</b><small>${c.big[0]} ${c.big[1]}</small></a>`).join("")}
   <a class="mcase all" href="#/case-studies"><span class="dd-ic">${ic("grid")}</span><b>All case studies</b><small>${C.stats.projects}+ projects shipped</small>${ic("arrowUR")}</a>
   </div></div>`;
 const PROD_MK={xpreorder:()=>mkXPreOrder(),xocialai:()=>mkXocial()};
@@ -73,8 +89,8 @@ function header(){
     <div class="dd mdd" data-mega><a class="nav-link" data-nav="cases" href="#/case-studies" aria-haspopup="true" aria-expanded="false" aria-controls="mm-cases">Case studies ${ic("chevD")}</a>${megaCases()}</div>
     <div class="dd mdd" data-mega><a class="nav-link" data-nav="products" href="#/products" aria-haspopup="true" aria-expanded="false" aria-controls="mm-products">Our Products ${ic("chevD")}</a>${megaProducts()}</div>
     <a class="nav-link" data-nav="blog" href="#/blog">Blog</a>
-    <a class="nav-link" data-nav="about" href="#/about">About</a>
     <a class="nav-link nav-reviews" href="#/#reviews">Reviews</a>
+    <a class="nav-link" data-nav="about" href="#/about">About</a>
   </nav>
   <div class="hdr-right">
     <a class="btn btn-outline btn-sm" href="#/contact">Contact</a>
@@ -87,8 +103,8 @@ function header(){
     <a class="mi" href="#/case-studies">Case studies ${ic("chevR")}</a>
     <a class="mi" href="#/products">Our Products ${ic("chevR")}</a>
     <a class="mi" href="#/blog">Blog ${ic("chevR")}</a>
-    <a class="mi" href="#/about">About ${ic("chevR")}</a>
     <a class="mi" href="#/#reviews">Reviews ${ic("chevR")}</a>
+    <a class="mi" href="#/about">About ${ic("chevR")}</a>
     <a class="mi" href="#/agencies">For agencies ${ic("chevR")}</a>
     <a class="mi" href="#/careers">Careers ${ic("chevR")}</a>
     <a class="mi" href="#/contact">Contact ${ic("chevR")}</a>
@@ -104,7 +120,7 @@ function footer(){
    ${col("AI agents",GROUP("ai").items.map(S).map(s=>li(s.pillar?"All AI agents":s.name,s.href)))}
    ${col("More services",[...GROUP("more").items.map(S).map(s=>li(s.name,s.href)),li("All services","#/services")])}
    ${col("Company",[li("About","#/about"),li("Case studies","#/case-studies"),li("Our Products","#/products"),li("For agencies","#/agencies"),li("Careers","#/careers"),li("Blog","#/blog"),li("Contact","#/contact")])}
-   ${col("Contact",[li("support@xubitar.com","mailto:support@xubitar.com"),li("WhatsApp","#",'data-nr="WhatsApp number pending (Q7)."'),li("Book a free call","#","data-book"),`<li><span class="addr" data-ph>Dhaka, Bangladesh</span></li>`])}
+   ${col("Contact",[li("support@xubitar.com","mailto:support@xubitar.com"),li("WhatsApp","#",'data-nr="WhatsApp number pending (Q7)."'),li("Book a free call","#","data-book")/* address line, add back when confirmed: <li><span class="addr" data-ph>Dhaka, Bangladesh</span></li> */])}
   </div>
   <div class="ftr-bot">
     <img src="${LOGO}" alt="Xubitar" width="77" height="22">

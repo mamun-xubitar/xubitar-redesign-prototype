@@ -1,7 +1,7 @@
 {
   "_note": "Site content for the prototype. Stands in for the admin panel (phase 2). Numbers, names, quotes, prices and dates marked ph are placeholders until confirmed.",
 
-  "stats": {"projects": 116, "since": 2021},
+  "stats": {"projects": 116, "since": 2021, "merchants": 100},
   "rating": {"platform": "Trustpilot", "score": "", "url": ""},
   "contact": {"email": "support@xubitar.com", "whatsapp": "+880 1XXX-XXXXXX"},
 
@@ -500,7 +500,7 @@
   ],
 
   "about": {
-    "stats": [["2021", "Working since"], ["116+", "Projects shipped"], ["5.0", "XPreOrder rating"], ["12", "People on the team"]],
+    "stats": [["2021", "Working since"], ["116+", "Projects shipped"], ["5.0", "XPreOrder rating"], ["100+", "Merchants we helped"]],
     "mission": ["Build Shopify apps and AI agents that do real work for merchants.", "We solve what off-the-shelf apps can’t, with a clear plan, a demo every week and a person always in control."],
     "vision": ["To be the team merchants and agencies trust first for custom Shopify apps and practical AI.", "Known for software that keeps working long after launch, and for straight answers along the way."],
     "values": [["eye", "Straight answers", "If we can’t help, we say so on the first call."], ["cal", "Weekly demos", "You see working software every week, not slides."], ["shield", "Built to last", "Tested, documented and kept up to date with Shopify."], ["lock", "Your code, your data", "No lock-in. Accounts and code stay with you."]],

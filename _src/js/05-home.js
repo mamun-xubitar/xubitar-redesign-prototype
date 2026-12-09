@@ -81,6 +81,8 @@ ${statsBand(homeStats())}
   <div class="work-grid">${["bundles","ai-studio","order-hub"].map((id,i)=>tile(W(id),i)).join("")}</div>
 </div></section>
 
+${reviewsBlock({id:"reviews"})}
+
 <section class="sec bg-ink" id="ai-action"><div class="wrap ai-wrap">
   <div>
     <div class="rv"><span class="eyebrow blue" style="color:#7F98FF">AI in action</span><h2 class="h2" style="margin-top:16px">AI that does real work in your store.</h2><p class="lead" style="margin-top:18px">Connected to your products, orders and policies. It says it’s an AI, and a person is always one step away.</p></div>
@@ -112,8 +114,6 @@ ${statsBand(homeStats())}
   </div>
 </div></section>
 
-${reviewsBlock({id:"reviews"})}
-
 ${ctaBand()}`;
 }
 
@@ -124,7 +124,7 @@ function heroRating(){
     :`<span class="it tba" data-ph>${stars}<span><b>${r.platform}</b> score goes here (not set yet)</span></span>`;
   return `<span class="it">${stars}<span><b>5.0</b> · XPreOrder on the Shopify App Store</span></span>`;
 }
-const homeStats=()=>[[`${C.stats.projects}+`,"projects shipped"],[String(C.stats.since),"working since"],["2","products we run"],["5.0","XPreOrder rating"]];
+const homeStats=()=>[[`${C.stats.projects}+`,"projects shipped"],[String(C.stats.since),"working since"],[`${C.stats.merchants}+`,"merchants we helped"],["5.0","XPreOrder rating"]];
 
 /* ---------------------------------------------------------------- reviews carousel (auto-scroll, pause on hover, drag) */
 const reviewCard=(r)=>r.type==="video"?`<button class="rvc vid ${r.tone}" data-video="${r.vid}" aria-label="Play video review: ${r.name}">
@@ -139,7 +139,7 @@ function reviewsBlock(o={}){
   const move=list.length>=4;
   return `<section class="sec s-md reviews"${o.id?` id="${o.id}"`:""}><div class="wrap">
   <div class="sec-row">${secHead("What clients say","What merchants say about our work.","",{c:o.g==="ai"?"blue":""})}
-    <div class="rv-ctl rv"><div class="rv-agg">${appIcon("xpreorder")}<span><b>5.0 ${stars}</b><small>XPreOrder · Shopify App Store</small></span></div>
+    <div class="rv-ctl rv">
       ${move?`<div class="rv-btns"><button class="rv-arrow" data-rv="-1" aria-label="Previous reviews">${ic("chevL")}</button><button class="rv-arrow" data-rv="1" aria-label="Next reviews">${ic("chevR")}</button></div>`:""}</div></div></div>
   ${move?`<div class="rv-viewport rv" id="rv-vp" aria-roledescription="carousel" aria-label="Client reviews. Moves slowly; hover to pause, drag to browse."><div class="rv-track" id="rv-track">${list.map(reviewCard).join("")}</div></div>`
         :`<div class="wrap"><div class="rv-static rv">${list.map(reviewCard).join("")}</div></div>`}

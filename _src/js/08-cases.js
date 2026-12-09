@@ -112,7 +112,7 @@ function pageCases(){
       <div class="csc-res"><span><b>${c.big[0]}</b>${c.big[1]}</span><span class="go">${ic("arrow")}</span></div></div></a>`;
   return `
 ${pageHead("Case studies","Real projects: the problem, what we built, and what changed.","How we took each one from a merchant’s problem to working software. Client names appear only with permission.",[["Case studies"]],{pb:40})}
-${statsBand([[`${C.stats.projects}+`,"projects shipped"],[String(CASES.length),"detailed case studies"],["2","products we run"],[String(C.stats.since),"working since"]],"lg")}
+${statsBand([[`${C.stats.projects}+`,"projects shipped"],[String(CASES.length),"detailed case studies"],[`${C.stats.merchants}+`,"merchants we helped"],[String(C.stats.since),"working since"]],"lg")}
 
 <section class="sec s-md"><div class="wrap">
   <div class="csc-grid">${CASES.map(card).join("")}</div>

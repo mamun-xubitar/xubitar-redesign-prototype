@@ -1104,9 +1104,6 @@ a.csc:hover .csc-res .go{background:var(--ink);border-color:var(--ink);color:#ff
 /* ---------- reviews carousel ---------- */
 .reviews{overflow:hidden}
 .rv-ctl{display:flex;align-items:center;gap:20px}
-.rv-agg{display:flex;align-items:center;gap:12px;padding-right:20px;border-right:1px solid var(--line)}
-.rv-agg b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600}
-.rv-agg small{display:block;font-size:13px;color:var(--muted)}
 .rv-btns{display:flex;gap:8px}
 .rv-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .15s;background:#fff}
 .rv-arrow:hover{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -1546,7 +1543,6 @@ a.biz-c .arrow-link{margin-top:auto;padding-top:10px}
   .job .go{grid-row:1;grid-column:2}
   .news-f input{width:100%;min-width:0}
   .news-f{width:100%}
-  .rv-agg{display:none}
   .cs-stats .watch-l{margin-left:0}
 }
 @media (max-width:680px){
@@ -1827,7 +1823,8 @@ a.biz-c .arrow-link{margin-top:auto;padding-top:10px}
 /* blinking dot on the corner of the Live chat icon (chat menu and contact page) */
 .fab-item .ic.tk,.cbox .ic.tk{position:relative}
 /* same dot as the Chat button: same size, colour and wave */
-.ic.tk>.pulse{position:absolute;top:-3px;right:-3px;box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+.ic.tk>.pulse{position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:#EF4444;box-shadow:0 0 0 2px #fff}
+.ic.tk>.pulse::before,.ic.tk>.pulse::after{background:#EF4444}
 
 /* the avatar tab behind the Chat button is exactly as wide as the button */
 .fab-dock{align-items:stretch}
@@ -1870,3 +1867,39 @@ a.biz-c .arrow-link{margin-top:auto;padding-top:10px}
 .qc-dots button[aria-selected=true]{width:26px;background:var(--green)}
 .csp.b .qc-dots button[aria-selected=true]{background:var(--blue)}
 @media (prefers-reduced-motion:reduce){ .qc-track{transition:none} }
+
+/* ================================================================ round 5 (client notes, 9 Dec) */
+.office .tzn{display:block;margin-top:2px;font-size:12.5px;color:var(--muted-2)}
+
+/* ---------- cookie consent bar (first visit) ---------- */
+.ckbar{position:fixed;left:50%;bottom:20px;z-index:80;width:min(1248px,calc(100% - 40px));transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.ckbar.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--ease)}
+.ckb-in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 26px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px -20px rgba(11,12,15,.35),0 0 0 1px rgba(11,12,15,.04)}
+.ckb-txt{flex:1 1 380px;min-width:0}
+.ckb-txt b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.ckb-txt p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ckb-btns{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+.ckb-btns .btn{height:44px;padding:0 18px}
+.ckb-save{display:none}
+.ckbar.custom .ckb-save{display:inline-flex}
+.ckbar.custom .ckb-cust{display:none}
+.ckb-opts{display:none;flex:1 1 100%;order:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ckbar.custom .ckb-opts{display:grid}
+.ckb-o{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.ckb-o b{display:block;font-size:14px;font-weight:600}
+.ckb-o small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.ckb-o .sw{width:44px;height:26px}
+.ckb-o .sw span::after{width:20px;height:20px}
+.ckb-o .sw input:checked+span::after{transform:translateX(18px)}
+.ckb-btns{order:2}
+/* buttons sit flush right, so the chat button is hidden while the bar is open and returns when it closes */
+body.ck-open .fab{opacity:0;pointer-events:none}
+@media (max-width:680px){
+  .ckbar{left:0;bottom:0;width:100%;transform:translateY(105%)}
+  .ckbar.on{transform:none}
+  .ckb-in{border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));max-height:80dvh;overflow:auto}
+  .ckb-btns{width:100%}
+  .ckb-btns .btn{flex:1 1 calc(50% - 5px);padding:0 10px}
+  .ckb-opts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.ckbar,.ckbar.on{transition:none}}

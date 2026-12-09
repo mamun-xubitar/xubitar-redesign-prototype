@@ -24,7 +24,7 @@ function chrome(){
 </div></div>
 
 <div class="fab" id="fab"><div class="fab-menu" role="menu">
-  <div class="hd"><div class="hd-ag">${C.agents.slice(0,3).map(a=>avatar(a.av)).join("")}</div><b>Talk to the team</b>Usually replies within a few minutes, Sun–Thu.</div>
+  <div class="hd"><div class="hd-ag">${C.agents.slice(0,3).map(a=>avatar(a.av)).join("")}</div><b>Talk to the team</b>Usually replies within a few minutes, Mon–Fri.</div>
   <button class="fab-item" data-tawk><span class="ic tk">${ic("msg")}<i class="pulse" aria-hidden="true"></i></span><span>Live chat<small>Chat with a person now</small></span></button>
   <a class="fab-item" href="#" data-nr="Opens wa.me/&lt;number&gt; with a prefilled message. Number pending (Q7)."><span class="ic wa">${brand("whatsapp","",false)}</span><span>WhatsApp<small>Message us on WhatsApp</small></span></a>
   <a class="fab-item" href="mailto:support@xubitar.com"><span class="ic gm">${brand("gmail","",true)}</span><span>Email<small>support@xubitar.com</small></span></a>
@@ -41,6 +41,12 @@ function chrome(){
   <form class="tk-foot" id="tk-f"><input placeholder="Type your message…" aria-label="Message"><button aria-label="Send">${ic("send")}</button></form>
   <div class="tk-note">${ic("info")}Prototype: stands in for the tawk.to widget. It loads on first click and opens above the page.</div>
 </div>
+
+<div class="ckbar" id="ckbar" role="region" aria-label="Cookie consent" aria-hidden="true"><div class="ckb-in">
+  <div class="ckb-txt"><b>Cookies on this site</b><p>We use cookies to keep the site working and, only if you agree, to understand how it’s used. Nothing optional is switched on until you choose. <a class="ul" href="#/cookies">Cookie settings</a> · <a class="ul" href="#/privacy">Privacy policy</a></p></div>
+  <div class="ckb-opts">${C.legal.cookies.cats.map(c=>`<label class="ckb-o"><span><b>${c[0]}</b><small>${c[1]}</small></span><span class="sw"><input type="checkbox" data-k="${ckId(c[0])}" ${c[2]?"checked disabled":""} aria-label="${c[0]} cookies"><span></span></span></label>`).join("")}</div>
+  <div class="ckb-btns"><button class="btn btn-outline btn-sm" data-ckb="none">Necessary only</button><button class="btn btn-outline btn-sm ckb-cust" data-ckb="custom" aria-expanded="false">Customise</button><button class="btn btn-outline btn-sm ckb-save" data-ckb="save">Save my choices</button><button class="btn btn-outline btn-sm" data-ckb="all">Accept all</button></div>
+</div></div>
 
 <div class="toast" id="toast" role="status">${ic("info")}<span></span></div>`;
 }

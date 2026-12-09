@@ -5,7 +5,17 @@ A self-contained HTML prototype of the new xubitar.com, for client review. It fo
 (`dicussion/discussion-update-design.md`). Shopify apps and AI agents lead, green is Shopify’s
 own green for Shopify / commerce, and blue appears only where AI is shown.
 
-**Live preview:** https://mamun-xubitar.github.io/xubitar-redesign-prototype/
+## What changed in round 5 (client notes, 9 Dec)
+
+- Menu: **About** is now the last item (desktop and mobile).
+- Home: the reviews section now comes right after Selected work. The "XPreOrder · Shopify App Store" badge beside the review arrows is removed.
+- The blinking dot on the Live chat icon is red with a white ring, so it shows on the green icon (chat menu and contact page).
+- Case studies menu shows four cards plus "All case studies" on one row.
+- New counter **"Merchants we helped"** (100+, placeholder, `content.json` → `stats.merchants`) replaces "People on the team" (About) and "products we run" (Home, Case studies).
+- Contact: reply time is "Within a few hours"; hours are **Monday–Friday** shown in the visitor's own time zone with the zone named (`localHours()` in `_src/js/04-shared.js`). The office address is commented out (here, on About and in the footer) to add back later.
+- **Cookie consent bar** at the bottom (in the prototype it shows on every load so it can always be reviewed; the chat button is hidden while it is open): Accept all / Necessary only / Customise, nothing optional pre-ticked. The choice is kept in `localStorage` (`xb-consent`) and shared with the Cookie settings page.
+- The old v1 prototype and the GitHub Pages live link are removed.
+- New `docs/nextjs-requirements.md`: requirements for the Next.js build and the admin panel, page by page.
 
 ## What changed after round 4
 
@@ -110,7 +120,7 @@ _src/js/*.js        # joined in filename order: core, brand icons, mock-ups, dat
                     # home, pillar pages, service template, case studies, chrome, company pages, router
 _src/build.py       # bundles _src/ + assets/ into index.html
 assets/             # logo, favicon, XPreOrder and XocialAI icons
-v1/                 # previous prototype (v1), still viewable at /v1/
+docs/               # nextjs-requirements.md: what the Next.js build and admin panel must do
 ```
 
 Rebuild after editing anything in `_src/`:
@@ -118,8 +128,3 @@ Rebuild after editing anything in `_src/`:
 ```bash
 python3 -I _src/build.py
 ```
-
-## Previous version
-
-The first prototype (15 pages, animated) is kept unchanged in `v1/`:
-https://mamun-xubitar.github.io/xubitar-redesign-prototype/v1/start-here.html
