@@ -1022,7 +1022,7 @@ a.csc:hover .csc-res .go{background:var(--ink);border-color:var(--ink);color:#ff
 .hero,.p-hero[data-hero]{position:relative}
 :is(.hero,.p-hero).has-cur,:is(.hero,.p-hero).has-cur *{cursor:none}
 :is(.hero,.p-hero).has-cur :is(a,button,input,select,textarea,label,[data-cap]),:is(.hero,.p-hero).has-cur :is(a,button,input,label) *{cursor:pointer}
-.play-cur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:flex;align-items:center;gap:10px;margin:-36px 0 0 -36px;opacity:0;transition:opacity .15s;will-change:transform}
+.play-cur{position:fixed;left:0;top:0;z-index:5;pointer-events:none;display:flex;align-items:center;gap:10px;margin:-36px 0 0 -36px;opacity:0;transition:opacity .15s;will-change:transform}
 .play-cur .pc-b{width:72px;height:72px;border-radius:50%;background:rgba(11,12,15,.88);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(11,12,15,.5),0 0 0 6px rgba(255,255,255,.55);transform:scale(.6);transition:transform .2s var(--ease);backdrop-filter:blur(6px)}
 .play-cur .pc-b svg{width:22px;height:22px;margin-left:4px}
 .play-cur.on{opacity:1}

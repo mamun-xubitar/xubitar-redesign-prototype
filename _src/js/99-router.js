@@ -94,14 +94,17 @@ function initCarousel(){
   orig.forEach(n=>{const c=n.cloneNode(true);c.setAttribute("aria-hidden","true");c.setAttribute("tabindex","-1");c.removeAttribute("data-video");c.dataset.clone=n.dataset.video||"";tr.appendChild(c);});
   let x=0, last=performance.now(), hover=false, drag=null, anim=null, moved=false;
   const SPEED=26; /* px per second: slow and readable */
-  const span=()=>tr.scrollWidth/2;
+  /* scrollWidth forces a layout, so measure about once a second instead of every frame */
+  let W=0, measured=-1e9;
+  const span=t=>{if(t-measured>1000||!W){W=tr.scrollWidth/2;measured=t;}return W;};
   const step=()=>{const c=orig[0];return c.getBoundingClientRect().width+20;};
-  const wrap=()=>{const w=span();if(x<=-w)x+=w;if(x>0)x-=w;};
+  const wrap=t=>{const w=span(t);if(x<=-w)x+=w;if(x>0)x-=w;};
+  const slot=rafs.length; rafs.push(0);
   const tick=t=>{const dt=Math.min(64,t-last)/1000;last=t;
     if(anim){const k=Math.min(1,(t-anim.t0)/anim.d),e=1-Math.pow(1-k,3);x=anim.from+(anim.to-anim.from)*e;if(k>=1)anim=null;}
     else if(!hover&&!drag&&!REDUCE&&!document.hidden) x-=SPEED*dt;
-    wrap(); tr.style.transform=`translate3d(${x}px,0,0)`; rafs.push(requestAnimationFrame(tick));};
-  rafs.push(requestAnimationFrame(tick));
+    wrap(t); tr.style.transform=`translate3d(${x}px,0,0)`; rafs[slot]=requestAnimationFrame(tick);};
+  rafs[slot]=requestAnimationFrame(tick);
   vp.addEventListener("mouseenter",()=>hover=true); vp.addEventListener("mouseleave",()=>hover=false);
   vp.addEventListener("focusin",()=>hover=true); vp.addEventListener("focusout",()=>hover=false);
   vp.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={sx:e.clientX,x0:x,id:e.pointerId};moved=false;anim=null;});
@@ -120,9 +123,29 @@ function initHero(){
   if(!FINE) return;
   h.classList.add("has-cur");
   const cur=document.createElement("div");cur.className="play-cur";cur.innerHTML=`<span class="pc-b">${ic("play")}</span>`;cur.setAttribute("aria-hidden","true");h.appendChild(cur);
-  h.addEventListener("mousemove",e=>{const r=h.getBoundingClientRect();cur.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;cur.classList.toggle("on",!e.target.closest(INTERACTIVE));});
-  h.addEventListener("mouseleave",()=>cur.classList.remove("on"));
+  /* the cursor is position:fixed, so it works in viewport coordinates: no layout reads while moving, and
+     it stays under the real pointer when the page scrolls (scrolling fires no mousemove) */
+  let x=0,y=0,tx=0,ty=0,raf=0,last=0,inside=false;
+  const slot=rafs.length; rafs.push(0);
+  const draw=()=>{cur.style.transform=`translate3d(${x}px,${y}px,0)`;};
+  const frame=t=>{
+    const dt=Math.min(.05,(t-last)/1000);last=t;
+    const k=REDUCE?1:1-Math.exp(-dt*30);
+    x+=(tx-x)*k;y+=(ty-y)*k;
+    if(Math.abs(tx-x)<.1&&Math.abs(ty-y)<.1){x=tx;y=ty;raf=0;}else raf=rafs[slot]=requestAnimationFrame(frame);
+    draw();};
+  const go=()=>{if(!raf){last=performance.now();raf=rafs[slot]=requestAnimationFrame(frame);}};
+  h.addEventListener("mouseenter",e=>{inside=true;x=tx=e.clientX;y=ty=e.clientY;draw();});
+  h.addEventListener("mousemove",e=>{inside=true;tx=e.clientX;ty=e.clientY;cur.classList.toggle("on",!e.target.closest(INTERACTIVE));go();});
+  h.addEventListener("mouseleave",()=>{inside=false;cur.classList.remove("on");});
+  if(heroScroll) removeEventListener("scroll",heroScroll);
+  heroScroll=()=>{if(!inside)return;
+    const el=document.elementFromPoint(tx,ty),over=!!el&&h.contains(el);
+    if(!over)inside=false;
+    cur.classList.toggle("on",over&&!el.closest(INTERACTIVE));};
+  addEventListener("scroll",heroScroll,{passive:true});
 }
+let heroScroll;
 
 /* whole numbers count up once, when they first come into view */
 let countIO;
