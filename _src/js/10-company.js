@@ -10,7 +10,7 @@ function pageAbout(){
     <div><span class="eyebrow rv">About Xubitar</span><h1 class="h1 rv" style="--i:1;margin-top:20px">A small senior team that builds Shopify apps and AI agents, and runs its own.</h1></div>
     <p class="lead rv" style="--i:2">We’re based in Dhaka and work with merchants in Australia, the UK, Europe and the US. We build what Shopify and off-the-shelf apps can’t do yet, and we add AI that does real work, with a person in control.</p>
   </div>
-  <div class="ab-stats rv" data-ph>${A.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+  <div class="ab-stats rv" data-ph>${A.stats.map(s=>`<div>${countB(s[0])}<span>${s[1]}</span></div>`).join("")}</div>
 </div></section>
 
 <section class="sec s-md"><div class="wrap ab-story">
@@ -20,15 +20,14 @@ function pageAbout(){
   <ol class="ab-time rv" style="--i:1">${A.timeline.map(t=>`<li><span class="y">${t[0]}</span><div><h4>${t[1]}</h4><p>${t[2]}</p></div></li>`).join("")}</ol>
 </div></section>
 
-<section class="sec bg-surface"><div class="wrap">
-  ${secHead("How we work","Four promises we keep.","",{})}
-  <div class="vals">${A.values.map((v,i)=>`<div class="val rv" style="--i:${i}"><span class="ic">${ic(v[0])}</span><h3>${v[1]}</h3><p>${v[2]}</p></div>`).join("")}</div>
+<section class="sec s-md bg-surface" id="mission"><div class="wrap">
+  ${secHead("Mission &amp; vision","Why we build, and where we’re going.","")}
+  <div class="mv">${[["rocket","Our mission",A.mission],["eye","Our vision",A.vision]].map((m,i)=>`<article class="mv-card ${i?"vision":""} rv" style="--i:${i}"><span class="ic">${ic(m[0])}</span><span class="mv-l">${m[1]}</span><h3>${m[2][0]}</h3><p>${m[2][1]}</p></article>`).join("")}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-row">${secHead("The team","The people you’ll work with.","Developers, AI engineers and a project lead you can reach directly.")}<a class="arrow-link ink rv" href="#/careers">We’re hiring ${ic("arrow")}</a></div>
-  <div class="team">${A.team.map((t,i)=>`<figure class="mem rv" style="--i:${i%4}" data-ph><div class="ph">${avatar(t[2])}</div><figcaption><b>${t[0]}</b><span>${t[1]}</span></figcaption></figure>`).join("")}</div>
-  <p class="note-bar rv">${ic("info")}Prototype note: illustrated portraits stand in for real team photos. Names and roles to confirm.</p>
+  ${secHead("How we work","Four promises we keep.","",{})}
+  <div class="vals">${A.values.map((v,i)=>`<div class="val rv" style="--i:${i}"><span class="ic">${ic(v[0])}</span><h3>${v[1]}</h3><p>${v[2]}</p></div>`).join("")}</div>
 </div></section>
 
 <section class="sec s-md bg-surface"><div class="wrap">
@@ -44,6 +43,61 @@ function pageAbout(){
 </div></section>
 
 ${ctaBand()}`;
+}
+
+/* ---------------------------------------------------------------- For agencies (white-label partner page, linked from the footer) */
+function pageAgencies(){
+  const why=[["users","Capacity on demand","Scale up for a big launch and down after, without hiring."],["shield","White-label by default","NDA first, your brand and your process. We stay in the background."],["code","Dedicated engineering support","Developers who know your stack and stay on your accounts."],["chat","Clear communication","Written estimates and weekly updates you can forward to your client."]];
+  const take=[["apps","Custom Shopify apps","Private and public apps and app extensions."],["code","Shopify Functions","Discounts, delivery and payment rules."],["link","Integrations","ERP, CRM, 3PL and inventory systems."],["layers","Theme work","Builds, rebuilds and difficult customisations."],["refresh","Technical rescues","Bugs and unfinished work on inherited stores."],["flow","AI and automation","n8n workflows and AI agents for your clients."],["gauge","Speed and tracking","Core Web Vitals, GA4 and structured data fixes."],["clock","Maintenance","Ongoing care across your client portfolio."]];
+  const steps=[["Intro call","Your clients, your stack, your process and what good looks like for you."],["NDA and pilot task","A small, well-defined task so you can judge quality and communication."],["Plug into your tools","A shared Slack channel, your project tool and your Git workflow."],["Ongoing capacity","Quotes per project, or a monthly block of hours you can plan around."]];
+  const models=[["Per project","Fixed quote","Occasional technical projects",["Written scope and fixed price","Previews on staging every week","Documented handover"]],["Monthly hours","Partner rate","Agencies with steady technical work",["Reserved capacity every month","Shared Slack channel","Monthly usage report"],1],["Overflow support","On demand","Peaks, launches and emergencies",["Fast estimates","Short-notice help","Same white-label terms"]]];
+  const faqs=[["Will you ever contact our clients directly?","No. We speak with your clients only if you invite us, and then as part of your team."],["Do you sign an NDA?","Yes, before we see any client work."],["Who owns the code?","You or your client, whichever you choose. Repositories and access are handed over."],["Can you join client calls?","Yes, when it helps, as part of your team."],["How do you price partner work?","A fixed quote per project or a monthly block of hours at a partner rate."]];
+  return `
+<section class="p-hero"><div class="wrap">
+  ${crumbs([["For agencies"]])}
+  <div class="p-hero-grid">
+    <div>
+      <span class="for rv">${ic("briefcase")}For design, marketing and Shopify agencies</span>
+      <h1 class="h1 rv" style="--i:1">Your white-label Shopify and AI development team.</h1>
+      <p class="lead rv" style="--i:2">Say yes to custom apps, integrations and complex store work without hiring. We deliver under your brand, inside your process, and we never approach your clients.</p>
+      <div class="btns rv" style="--i:3">${bookBtn("Book a free call","btn-primary btn-lg")}<a class="btn btn-outline btn-lg" href="#/contact">Become a partner ${ic("arrow")}</a></div>
+      <div class="facts rv" style="--i:4"><div><b>NDA first</b>Before kickoff</div><div><b>Your brand</b>Your tools</div><div><b>Pilot task</b>Start small</div></div>
+    </div>
+    <div class="vis-panel rv ag-flow" style="--i:2" role="img" aria-label="Your client deals with your agency; Xubitar engineers build behind your agency">
+      ${[["store","Your client","Sees only your agency"],["briefcase","Your agency","Owns the relationship and the strategy"],["code","Xubitar engineers","Build, test and document in your tools"]].map((x,i)=>`<div class="ag-node ${i===2?"us":""}"><span class="ic">${ic(x[0])}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join(`<span class="ag-link" aria-hidden="true">${ic("chevD")}</span>`)}
+    </div>
+  </div>
+</div></section>
+
+<section class="sec bg-surface"><div class="wrap">
+  ${secHead("Why partner with us","Capacity you can plan around.","Keep saying yes to technical work without carrying the hiring risk.")}
+  <div class="vals">${why.map((v,i)=>`<div class="val rv" style="--i:${i}"><span class="ic">${ic(v[0])}</span><h3>${v[1]}</h3><p>${v[2]}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  ${secHead("What we take on","Work you can hand over with confidence.","")}
+  <div class="offers rv">${take.map(o=>`<div class="offer"><span class="ic">${ic(o[0])}</span><h4>${o[1]}</h4><p>${o[2]}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="sec bg-surface"><div class="wrap">
+  ${secHead("How it works","From intro call to steady capacity.","",{center:true})}
+  <ol class="hp">${steps.map((s,i)=>`<li class="rv" style="--i:${i}"><span>${i+1}</span><h4>${s[0]}</h4><p>${s[1]}</p></li>`).join("")}</ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  ${secHead("Partnership models","Choose how you want to work.","",{center:true})}
+  <div class="plans">${models.map((m,i)=>`<div class="plan rv ${m[4]?"hl":""}" style="--i:${i}" data-ph>
+    <div class="pn">${m[0]}</div><div class="price-l ag-price">${m[1]}</div><div class="pd">${m[2]}</div>
+    <ul>${m[3].map(x=>`<li>${ic("check")}${x}</li>`).join("")}</ul>${bookBtn("Talk to us",m[4]?"btn-primary":"btn-outline")}</div>`).join("")}</div>
+  <p class="note-bar rv">${ic("info")}Prototype note: partnership models and partner rates are drafts until confirmed.</p>
+</div></section>
+
+<section class="sec s-md bg-surface"><div class="wrap">
+  ${secHead("FAQs","Questions agencies ask us.","",{center:true})}
+  ${faqBlock(faqs)}
+</div></section>
+
+${ctaBand("Need an extra development team?","Tell us about your agency in a free call. We can start with one small pilot task.")}`;
 }
 
 /* ---------------------------------------------------------------- Our Products */
@@ -126,7 +180,7 @@ const POST_BODY={
 };
 function pagePost(p){
   const more=C.posts.filter(x=>x!==p).slice(0,3);
-  const body=POST_BODY[p.slug]||`<p class="lede">${p.ex}</p><div class="callout">${ic("info")}<p><b>Prototype:</b> this article’s full text is still being written. The layout is the same as the featured article.</p></div><h2 id="s1">The short version</h2><p>${p.ex}</p><h2 id="s2">What to do next</h2><p>Book a 15-minute call and we’ll look at your store with you.</p>`;
+  const body=POST_BODY[p.slug]||`<p class="lede">${p.ex}</p><div class="callout">${ic("info")}<p><b>Prototype:</b> this article’s full text is still being written. The layout is the same as the featured article.</p></div><h2 id="s1">The short version</h2><p>${p.ex}</p><h2 id="s2">What to do next</h2><p>Book a free call and we’ll look at your store with you.</p>`;
   const toc=[...body.matchAll(/<h2 id="(s\d)">([^<]+)<\/h2>/g)];
   return `
 <article class="art"><section class="p-hero" style="padding-bottom:40px"><div class="wrap">
@@ -138,7 +192,7 @@ function pagePost(p){
 <section class="sec s-sm" style="padding-top:24px"><div class="wrap art-grid">
   <aside class="art-toc"><b>On this page</b>${toc.map(t=>`<a href="#${t[1]}" data-toc>${t[2]}</a>`).join("")}<div class="share"><span>Share</span>${["linkedin","x","facebook"].map(n=>`<a href="#" aria-label="Share on ${n}" data-nr="Share links open the network’s share dialog.">${brand(n,"",false)}</a>`).join("")}</div></aside>
   <div class="prose">${body}
-    <div class="art-cta"><div><b>Need help with this on your store?</b><span>Book a 15-minute call. You’ll get a straight answer.</span></div>${bookBtn()}</div></div>
+    <div class="art-cta"><div><b>Need help with this on your store?</b><span>Book a free call. You’ll get a straight answer.</span></div>${bookBtn()}</div></div>
 </div></section></article>
 <section class="sec s-md bg-surface"><div class="wrap">
   <div class="sec-row">${secHead("Keep reading","More from the blog.","")}<a class="arrow-link ink rv" href="#/blog">All posts ${ic("arrow")}</a></div>
@@ -196,27 +250,33 @@ function pageJob(j){
 
 /* ---------------------------------------------------------------- Contact (brief §12.2, §13) */
 function pageContact(){
-  const svc=[...SERVICES.filter(s=>!s.pillar||s.group==="shopify").map(s=>s.name),"Not sure yet"];
+  const svc=[...C.menu.flatMap(g=>g.items.map(S)).filter(s=>!s.pillar||s.group==="shopify").map(s=>s.name),"Others"];
+  const K=C.contact;
   return `
-${pageHead("Contact","Tell us what your store needs.","Fill in the short form, book a 15-minute call, or message us. A person reads every message.",[["Contact"]],{pb:40})}
+${pageHead("Contact","Contact our team.","Message us on WhatsApp, send an email, book a free call or use the short form. A person reads every message.",[["Contact"]],{pb:40})}
 <section class="sec s-sm" style="padding-top:8px"><div class="wrap contact-grid">
   <div class="cform rv" id="cform">
     <form id="cf" novalidate>
       <div class="cf-p">
-        <div class="two"><div class="fld"><label for="c-n">Name</label><input id="c-n" required autocomplete="name"></div><div class="fld"><label for="c-e">Work email</label><input id="c-e" type="email" required autocomplete="email"></div></div>
-        <div class="two"><div class="fld"><label for="c-c">Company</label><input id="c-c" autocomplete="organization"></div><div class="fld"><label for="c-w">Website or Shopify store</label><input id="c-w" placeholder="yourstore.com"></div></div>
-        <div class="two"><div class="fld"><label for="c-s">Service needed</label><select id="c-s">${svc.map(s=>`<option>${s}</option>`).join("")}</select></div><div class="fld"><label for="c-wa">WhatsApp number</label><input id="c-wa" type="tel" placeholder="+61 …" autocomplete="tel"></div></div>
+        <div class="two"><div class="fld"><label for="c-n">Name</label><input id="c-n" required autocomplete="name"></div><div class="fld"><label for="c-e">Email</label><input id="c-e" type="email" required autocomplete="email"></div></div>
+        <div class="fld"><span class="lbl" id="c-s-l">Service needed</span><div class="combo" data-combo>
+          <input type="hidden" name="service" value="${svc[0]}">
+          <button type="button" class="combo-btn" id="c-s" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="c-s-l c-s"><span class="combo-v">${svc[0]}</span>${ic("chevD")}</button>
+          <div class="combo-pop">
+            <div class="combo-q">${ic("search")}<input type="text" role="combobox" aria-expanded="true" aria-controls="c-s-list" aria-autocomplete="list" aria-label="Search services" autocomplete="off" placeholder="Search services"></div>
+            <ul id="c-s-list" role="listbox" aria-labelledby="c-s-l">${svc.map((s,i)=>`<li role="option" id="c-s-o${i}" aria-selected="${!i}">${s}</li>`).join("")}</ul>
+          </div></div></div>
         <div class="fld"><label for="c-m">What do you need?</label><textarea id="c-m" placeholder="For example: a bundle feature, an AI support bot, a slow store…"></textarea></div>
         <div class="cf-send"><button class="btn btn-primary btn-lg" type="submit">Send message ${ic("send")}</button><small class="muted">Protected by Cloudflare Turnstile. We use your details only to reply. <a class="ul" href="#/privacy">Privacy policy</a></small></div>
       </div>
     </form>
-    <div class="cf-done"><span class="ok">${ic("check")}</span><h3>Thanks, we’ve got it.</h3><p>A person will reply within one business day ${PH()}. Want to skip the wait?</p>${bookBtn("Book a 15-min call now")}</div>
+    <div class="cf-done"><span class="ok">${ic("check")}</span><h3>Thanks, we’ve got it.</h3><p>A person will reply within one business day ${PH()}. Want to skip the wait?</p>${bookBtn("Book a free call now")}</div>
   </div>
   <aside class="cside">
-    <button class="cbox main rv" data-book><span class="ic">${ic("cal")}</span><span><b>Book a 15-min call</b><small>Pick a time · Google Meet</small></span>${ic("arrow")}</button>
-    <a class="cbox rv" href="#" data-nr="WhatsApp opens wa.me/&lt;number&gt; with a prefilled message. Number pending (Q7)."><span class="ic wa">${brand("whatsapp","",false)}</span><span><b>WhatsApp</b><small>Message the team directly</small></span>${ic("arrow")}</a>
-    <button class="cbox rv" data-tawk><span class="ic tk">${ic("msg")}</span><span><b>Live chat</b><small>Chat with a person now</small></span>${ic("arrow")}</button>
-    <a class="cbox rv" href="mailto:support@xubitar.com"><span class="ic">${ic("mail")}</span><span><b>support@xubitar.com</b><small>For anything else</small></span>${ic("arrow")}</a>
+    <button class="cbox main rv" data-book><span class="ic">${ic("cal")}</span><span><b>Book a free call</b><small>Pick a time · Google Meet</small></span>${ic("arrow")}</button>
+    <a class="cbox rv" href="#" data-nr="WhatsApp opens wa.me/&lt;number&gt; with a prefilled message. Number pending (Q7)."><span class="ic wa">${brand("whatsapp","",false)}</span><span><b>WhatsApp</b><small data-ph>${K.whatsapp} ${PH()}</small></span>${ic("arrow")}</a>
+    <button class="cbox rv" data-tawk><span class="ic tk">${ic("msg")}<i class="pulse" aria-hidden="true"></i></span><span><b>Live chat</b><small>Chat with a person now</small></span>${ic("arrow")}</button>
+    <a class="cbox rv" href="mailto:support@xubitar.com"><span class="ic">${ic("mail")}</span><span><b>Email us</b><small>${K.email}</small></span>${ic("arrow")}</a>
     <div class="office rv" data-ph><div class="row">${ic("pin")}<span><b>Office</b>Dhaka, Bangladesh</span></div><div class="row">${ic("clock")}<span><b>Hours</b>Sunday–Thursday, 10:00–19:00 Dhaka time</span></div><div class="row">${ic("info")}<span><b>Reply time</b>Within one business day</span></div></div>
   </aside>
 </div></section>`;

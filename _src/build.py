@@ -7,6 +7,8 @@
 """
 import base64, json, mimetypes, pathlib, re
 
+mimetypes.add_type("image/webp", ".webp")
+
 src = pathlib.Path(__file__).parent
 root = src.parent
 assets = root / "assets"

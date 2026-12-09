@@ -11,7 +11,8 @@ function resolve(path){
     "/services":["services",pageServices,T("Services")],
     "/services/shopify-app-development":["services",pageShopify,T("Shopify App Development")],
     "/services/ai-agents-automation":["services",pageAI,T("AI Agents & Automation")],
-    "/case-studies":["cases",pageCases,T("Case studies & work")],
+    "/case-studies":["cases",pageCases,T("Case studies")],
+    "/agencies":["agencies",pageAgencies,T("For agencies")],
     "/products":["products",pageProducts,T("Our Products")],
     "/about":["about",pageAbout,T("About")],
     "/blog":["blog",pageBlog,T("Blog")],
@@ -26,7 +27,7 @@ function resolve(path){
   let m;
   if((m=path.match(/^\/services\/([\w-]+)$/))){const s=S(m[1]);if(s&&!s.pillar)return["services",()=>pageService(s),T(s.name)];}
   if((m=path.match(/^\/case-studies\/([\w-]+)$/))){const c=CASES.find(c=>c.slug===m[1]);if(c)return["cases",()=>pageCase(c),T(c.short+" case study")];}
-  if((m=path.match(/^\/work\/([\w-]+)$/))){const w=W(m[1]);if(w){const cs=caseOf(w.id);if(cs)return{redirect:`#/case-studies/${cs.slug}`};return["cases",()=>pageWorkItem(w),T(w.t)];}}
+  if((m=path.match(/^\/work\/([\w-]+)$/))){const cs=caseOf(m[1]);return{redirect:cs?`#/case-studies/${cs.slug}`:"#/case-studies"};}
   if((m=path.match(/^\/blog\/([\w-]+)$/))){const p=C.posts.find(p=>p.slug===m[1]);if(p)return["blog",()=>pagePost(p),T(p.title)];}
   if((m=path.match(/^\/careers\/([\w-]+)$/))){const j=C.jobs.find(j=>j.slug===m[1]);if(j)return["careers",()=>pageJob(j),T(j.title)];}
   return ["",page404,T("Page not found")];
@@ -43,7 +44,7 @@ function render(){
   document.title=title;
   $$("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===key));
   closeMenus();
-  initReveal(); initAITabs(); initTrack(); initFilters(); initCarousel(); initHero(); initContact(); fitMocks($("#app"));
+  initReveal(); initAITabs(); initTrack(); initFilters(); initCarousel(); initQuotes(); initHero(); initContact(); initCombo(); initCount(); fitMocks($("#app"));
   if(anchor&&$("#"+anchor)) setTimeout(()=>$("#"+anchor).scrollIntoView({behavior:"smooth"}),60); else window.scrollTo(0,0);
 }
 
@@ -70,6 +71,19 @@ function initTrack(){
 function initFilters(){
   $$("[data-f]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;$$("[data-f]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$$("#wg .tile").forEach(t=>t.classList.toggle("hide",f!=="all"&&!t.dataset.cat.split(" ").includes(f)));}));
   $$("[data-pf]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.pf;$$("[data-pf]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$$("#pg .post").forEach(t=>t.classList.toggle("hide",f!=="All"&&t.dataset.cat!==f));}));
+}
+
+/* case study client feedback: more than one quote slides on its own every few seconds (one quote is just shown) */
+let qcTimer;
+function initQuotes(){
+  clearInterval(qcTimer);
+  const box=$("[data-qc]"); if(!box) return;
+  const track=$(".qc-track",box), slides=$$(".qc-slide",box), dots=$$("[data-qi]",box); let i=0, hold=false;
+  const go=n=>{i=(n+slides.length)%slides.length;track.style.transform=`translateX(${-i*100}%)`;slides.forEach((s,j)=>s.setAttribute("aria-hidden",String(j!==i)));dots.forEach((d,j)=>d.setAttribute("aria-selected",String(j===i)));};
+  dots.forEach(d=>d.addEventListener("click",()=>go(+d.dataset.qi)));
+  box.addEventListener("mouseenter",()=>hold=true); box.addEventListener("mouseleave",()=>hold=false);
+  box.addEventListener("focusin",()=>hold=true); box.addEventListener("focusout",()=>hold=false);
+  if(!REDUCE) qcTimer=setInterval(()=>{if(!hold&&!document.hidden)go(i+1);},6500);
 }
 
 /* reviews: slow continuous scroll, pauses on hover/focus, drag or arrows to browse */
@@ -101,12 +115,52 @@ function initCarousel(){
 const INTERACTIVE="a,button,input,select,textarea,label,[data-cap]";
 function initHero(){
   const h=$("[data-hero]"); if(!h) return;
-  h.addEventListener("click",e=>{if(e.target.closest(INTERACTIVE))return;openVideo("showreel");});
+  h.addEventListener("click",e=>{if(e.target.closest(INTERACTIVE))return;openVideo(h.dataset.hero||"showreel");});
   if(!FINE) return;
   h.classList.add("has-cur");
   const cur=document.createElement("div");cur.className="play-cur";cur.innerHTML=`<span class="pc-b">${ic("play")}</span>`;cur.setAttribute("aria-hidden","true");h.appendChild(cur);
   h.addEventListener("mousemove",e=>{const r=h.getBoundingClientRect();cur.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px)`;cur.classList.toggle("on",!e.target.closest(INTERACTIVE));});
   h.addEventListener("mouseleave",()=>cur.classList.remove("on"));
+}
+
+/* whole numbers count up once, when they first come into view */
+let countIO;
+function initCount(){
+  if(countIO) countIO.disconnect();
+  const els=$$("[data-count]"); if(!els.length||REDUCE||!("IntersectionObserver" in window)) return;
+  countIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;countIO.unobserve(e.target);
+    const el=e.target,to=+el.dataset.count,sx=el.dataset.suffix||"",t0=performance.now(),d=1400;
+    const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+(k===1?sx:"");if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);}),{threshold:.6});
+  els.forEach(e=>countIO.observe(e));
+}
+
+/* select-like trigger; the panel below holds a search box and the list. Type to filter, arrows + Enter or click to choose */
+function initCombo(){
+  $$("[data-combo]").forEach(box=>{
+    const btn=$(".combo-btn",box), val=$(".combo-v",btn), hid=$("input[type=hidden]",box), q=$(".combo-q input",box), list=$("ul",box), opts=$$("li",list);
+    let active=-1;
+    const shown=()=>opts.filter(o=>!o.hidden);
+    const mark=i=>{const s=shown();active=s.length?(i+s.length)%s.length:-1;opts.forEach(o=>o.classList.remove("active"));const o=s[active];if(o){o.classList.add("active");o.scrollIntoView({block:"nearest"});q.setAttribute("aria-activedescendant",o.id);}else q.removeAttribute("aria-activedescendant");};
+    const filter=k=>{k=k.trim().toLowerCase();let n=0;opts.forEach(o=>{o.hidden=!!k&&!o.textContent.toLowerCase().includes(k);if(!o.hidden)n++;});
+      if(!n) opts[opts.length-1].hidden=false; /* nothing matches: offer "Others" */};
+    const isOpen=()=>box.classList.contains("open");
+    const open=()=>{if(isOpen())return;box.classList.add("open");btn.setAttribute("aria-expanded","true");q.value="";filter("");mark(opts.findIndex(o=>o.getAttribute("aria-selected")==="true"));setTimeout(()=>q.focus(),0);};
+    const close=(focus)=>{if(!isOpen())return;box.classList.remove("open");btn.setAttribute("aria-expanded","false");q.removeAttribute("aria-activedescendant");if(focus)btn.focus();};
+    const pick=o=>{val.textContent=hid.value=o.textContent;opts.forEach(x=>x.setAttribute("aria-selected",String(x===o)));close(true);};
+    btn.addEventListener("click",()=>isOpen()?close(true):open());
+    btn.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();open();}});
+    q.addEventListener("input",()=>{filter(q.value);mark(0);});
+    q.addEventListener("keydown",e=>{
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();mark(active+(e.key==="ArrowDown"?1:-1));}
+      else if(e.key==="Enter"){e.preventDefault();const o=shown()[Math.max(0,active)];if(o)pick(o);}
+      else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(true);}
+      else if(e.key==="Tab") close();
+    });
+    list.addEventListener("pointerdown",e=>e.preventDefault()); /* keep focus in the search box while choosing or scrolling */
+    list.addEventListener("click",e=>{const o=e.target.closest("li");if(o)pick(o);});
+    document.addEventListener("pointerdown",e=>{if(isOpen()&&!box.contains(e.target))close();});
+  });
 }
 
 function initContact(){
@@ -121,12 +175,20 @@ function openVideo(key){
   $("#vm-t").textContent=v.title; $("#vm-s").textContent=v.sub;
   closeMenus(); $("#vmodal").classList.add("open");
   if(v.yt){st.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;fitVideo();return;}
-  const scenes=[
+  /* client video reviews: the person speaking with subtitles, and the work they talk about */
+  const RVMK={bundles:mkBundlesAdmin,store:mkStorefront,studio:mkStudio};
+  const talk=q=>`<div class="sc sc-talk"><div class="st-cam">${avatar(v.av||0)}<span class="st-rec"><i></i>${v.sub}</span></div><p class="st-sub">“${q}”</p></div>`;
+  const scenes=v.q?[
+    `<div class="sc sc-title sc-rv"><span class="st-av">${avatar(v.av||0)}</span>${stars}<h3>Client video review</h3><p>${v.sub}</p></div>`,
+    talk(v.q[0]),
+    `<div class="sc"><div class="sc-dev">${device(RVMK[v.mk]||mkStorefront)}</div><span class="sc-cap">What we built for them</span></div>`,
+    talk(v.q[1]),
+    `<div class="sc sc-title"><img src="${LOGO}" alt=""><h3>Tell us what your store needs.</h3><p>Book a free call at xubitar.com</p></div>`]:[
     `<div class="sc sc-title"><img src="${LOGO}" alt=""><h3>${v.title}</h3><p>${v.sub}</p></div>`,
     `<div class="sc"><div class="sc-dev">${device(mkStorefront)}</div><span class="sc-cap">Shopify stores and apps</span></div>`,
     `<div class="sc sc-ai"><div class="sc-chat">${AI_PANELS[1].html()}</div><span class="sc-cap">AI that helps shoppers buy</span></div>`,
     `<div class="sc"><div class="sc-dev">${device(mkBundlesAdmin)}</div><span class="sc-cap">Built, tested and supported by our team</span></div>`,
-    `<div class="sc sc-title"><h3>Tell us what your store needs.</h3><p>Book a 15-minute call at xubitar.com</p></div>`];
+    `<div class="sc sc-title"><h3>Tell us what your store needs.</h3><p>Book a free call at xubitar.com</p></div>`];
   st.innerHTML=`<div class="vp" id="vp"><div class="vp-screen"><div class="vp-canvas">${scenes.map((s,i)=>`<div class="vp-scene${i?"":" on"}">${s}</div>`).join("")}</div><span class="vp-ph">Placeholder video</span><button class="vp-big" data-vp="toggle" aria-label="Play">${ic("play")}</button></div>
     <div class="vp-bar"><button data-vp="toggle" aria-label="Pause">${ic("pause")}</button><span class="vp-time">0:00 / ${fmt(v.dur)}</span><div class="vp-prog" data-vp="seek"><i></i></div><button data-vp="mute" aria-label="Mute">${ic("vol")}</button></div></div>`;
   vp={t:0,dur:v.dur,playing:true,last:performance.now(),n:scenes.length};
@@ -173,7 +235,7 @@ function openBooking(){
 function openTawk(){closeMenus();$("#tawk").classList.add("open");$("#tawk").setAttribute("aria-hidden","false");$("#fab").classList.add("hid");setTimeout(()=>$("#tk-f input").focus(),60);}
 function closeTawk(){$("#tawk").classList.remove("open");$("#tawk").setAttribute("aria-hidden","true");$("#fab").classList.remove("hid");}
 function tawkSay(text){const b=$(".tk-body");b.insertAdjacentHTML("beforeend",`<div class="tk-msg me"><span>${text.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</span></div><div class="tk-msg typing-m">${avatar(0)}<span class="typing"><i></i><i></i><i></i></span></div>`);$(".tk-quick")?.remove();b.scrollTop=b.scrollHeight;
-  setTimeout(()=>{$(".typing-m")?.remove();b.insertAdjacentHTML("beforeend",`<div class="tk-msg">${avatar(0)}<span><small>Sara · Support lead</small>Thanks! I’ll reply here in a moment. You can also book a 15-minute call.</span></div>`);b.scrollTop=b.scrollHeight;},1400);}
+  setTimeout(()=>{$(".typing-m")?.remove();b.insertAdjacentHTML("beforeend",`<div class="tk-msg">${avatar(0)}<span><small>Sara · Support lead</small>Thanks! I’ll reply here in a moment. You can also book a free call.</span></div>`);b.scrollTop=b.scrollHeight;},1400);}
 
 function initMega(){
   $$(".mdd").forEach(dd=>{const btn=$(".nav-link",dd);let t;
@@ -232,7 +294,8 @@ function boot(){
     const day=e.target.closest("[data-day]"); if(day){$$(".cal button").forEach(x=>x.classList.toggle("sel",x===day));const d=day.dataset.day;const dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][(+d+1)%7];$("#slots").innerHTML=`<span class="sd">${dn}, Dec ${d}</span>`+["10:00","10:30","11:00","14:00","14:30","15:30","16:00"].map(t=>`<button class="slot" data-slot="${dn}, Dec ${d} · ${t}">${t}</button>`).join("");return;}
     const sl=e.target.closest("[data-slot]"); if(sl){$("#bk").classList.add("bk-step2");$("#bk-when").textContent=sl.dataset.slot;$("#bk-h").textContent="Enter details";setTimeout(()=>$("#bk-n").focus(),30);return;}
     const ina=e.target.closest('a[href^="#"]:not([href^="#/"])'); if(ina&&ina.getAttribute("href").length>1){e.preventDefault();const t=$(ina.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return;}
-    if(e.target.closest('a[href^="#/"]')&&!e.defaultPrevented) closeMenus();
+    const same=e.target.closest('a[href^="#/"]');
+    if(same&&!e.defaultPrevented){closeMenus();const h=same.getAttribute("href");if(h===location.hash&&h.indexOf("#",1)>0){e.preventDefault();$("#"+h.split("#")[2])?.scrollIntoView({behavior:"smooth"});}}
   });
   document.addEventListener("submit",e=>{
     if(e.target.id==="bk-form"){e.preventDefault();$("#bk").classList.add("bk-step3");$("#bk-done-t").textContent=$("#bk-when").textContent+" (your time zone)";}

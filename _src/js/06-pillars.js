@@ -1,17 +1,18 @@
 /* ---------------------------------------------------------------- Shopify service page */
 function pageShopify(){
   const probs=[["“No app does exactly what we need.”","You run three apps and a spreadsheet to fake one feature."],["“Our checkout logic stopped working.”","Scripts and checkout.liquid are gone. Custom logic now needs Functions."],["“Theme hacks slow the store down.”","Copied snippets and old apps load scripts on every page."],["“Apps break after API updates.”","Shopify ships a new API version every quarter."]];
-  const offers=[["apps","Custom & public apps","Private apps for your store, or public apps for the App Store."],["code","Shopify Functions","Discounts, shipping and payment rules, bundles at checkout."],["card","Checkout & account extensions","Blocks in checkout, thank-you and customer account pages."],["layers","Theme app extensions","Theme blocks merchants can edit, with no code in the theme."],["box","Preorders, bundles, B2B","Selling models Shopify doesn’t cover out of the box."],["globe","International selling","Shopify Markets setup: currencies, languages, domains."],["refresh","Scripts migration","Move retired Scripts and checkout.liquid logic to Functions."],["shield","Ongoing support","Monthly hours, fixes and API version upgrades."]];
+  const offers=[["apps","Custom & public apps","Private apps for your store, or public apps for the App Store."],["code","Shopify Functions","Discounts, shipping and payment rules, bundles at checkout."],["card","Checkout & account extensions","Blocks in checkout, thank-you and customer account pages."],["layers","Theme app extensions","Theme blocks merchants can edit, with no code in the theme."],["box","Preorders, bundles, B2B","Selling models Shopify doesn’t cover out of the box."],["globe","International selling","Shopify Markets setup: currencies, languages, domains."],["refresh","Scripts migration","Move retired Scripts and checkout.liquid logic to Functions."],["shield","Ongoing support","Monthly hours, fixes and API version upgrades."],["link","Third-party app integration","ERP, CRM, 3PL, email and review apps connected to your store."]];
   const faqs=[["Do you build public apps or custom apps for one store?","Both. Custom apps are built for one store or organisation. Public apps go through Shopify App Store review. We build and run our own public app, XPreOrder."],["Our Shopify Scripts stopped working. Can you replace them?","Yes. We rebuild discount, shipping and payment logic as Shopify Functions, and checkout customisations as checkout UI extensions."],["How long does a custom app take?","It depends on scope. After the first call you get a written plan with a timeline and a fixed quote, so you know before we start."],["Do you maintain the app after launch?","Yes, through an optional monthly support plan: bug fixes, API version upgrades and small improvements."],["Will it slow down my store?","No. We use theme app extensions and Functions, which Shopify loads efficiently, instead of scripts injected into the theme."]];
+  const v=S("shopify-app-development").video;
   return `
-<section class="p-hero"><div class="wrap">
+<section class="p-hero"${v?` data-hero="${v}"`:""}><div class="wrap">
   <nav class="crumbs rv" aria-label="Breadcrumb"><a href="#/">Home</a>${ic("chevR")}<a href="#/services">Services</a>${ic("chevR")}<span>Shopify App Development</span></nav>
   <div class="p-hero-grid">
     <div>
       <span class="for rv">${ic("bag")}For Shopify and Shopify Plus merchants</span>
       <h1 class="h1 rv" style="--i:1">Custom Shopify apps for what your store can’t do yet.</h1>
-      <p class="lead rv" style="--i:2">When Shopify and existing apps fall short, we build it: custom apps, checkout logic and store features, made to keep working through Shopify’s updates.</p>
-      <div class="btns rv" style="--i:3">${bookBtn("Book a 15-min call about your store","btn-primary btn-lg")}</div>
+      <p class="lead rv" style="--i:2">Custom apps, public apps and third-party app integration, plus checkout logic and store features, made to keep working through Shopify’s updates.</p>
+      <div class="btns rv" style="--i:3">${bookBtn("Book a free call about your store","btn-primary btn-lg")}</div>
       <div class="facts rv" style="--i:4"><div><b>XPreOrder ${stars}</b>Our own App Store app</div><div><b>GraphQL-first</b>Admin API, Functions</div><div><b>Support plans</b>After launch</div></div>
     </div>
     <div class="vis-panel rv" style="--i:2" role="img" aria-label="Shopify Function code and the bundle discount it applies at checkout">
@@ -26,6 +27,9 @@ function pageShopify(){
   </div>
 </div></section>
 
+${relatedBlock(["bundles","importer"])}
+${reviewsBlock({g:"shopify"})}
+
 <section class="sec bg-surface"><div class="wrap">
   ${secHead("Problems we solve","Sound familiar?","")}
   <div class="probs">${probs.map((p,i)=>`<div class="prob rv" style="--i:${i}"><span class="q">“</span><h4>${p[0].replace(/[“”]/g,"")}</h4><p>${p[1]}</p></div>`).join("")}</div>
@@ -33,7 +37,7 @@ function pageShopify(){
 
 <section class="sec"><div class="wrap">
   ${secHead("What we build","Everything Shopify can be extended with.","Built on Shopify’s current tools: Functions, extensions and the GraphQL Admin API.")}
-  <div class="offers rv">${offers.map(o=>`<div class="offer"><span class="ic">${ic(o[0])}</span><h4>${o[1]}</h4><p>${o[2]}</p></div>`).join("")}</div>
+  <div class="offers c3 rv">${offers.map(o=>`<div class="offer"><span class="ic">${ic(o[0])}</span><h4>${o[1]}</h4><p>${o[2]}</p></div>`).join("")}</div>
 </div></section>
 
 <section class="sec bg-surface"><div class="wrap why">
@@ -47,29 +51,6 @@ function pageShopify(){
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-row">${secHead("Work","Shopify apps we’ve built.","")}<a class="arrow-link ink rv" href="#/case-studies">See all work ${ic("arrow")}</a></div>
-  <div class="work-grid">${["xpreorder","bundles","importer"].map((id,i)=>tile(W(id),i)).join("")}</div>
-</div></section>
-
-<section class="sec s-sm"><div class="wrap">
-  <div class="cs rv">
-    <div class="cs-vis"><div class="browser" style="width:100%">${mkBundlesAdmin()}</div></div>
-    <div class="cs-body"><span class="label">Case study · Shopify app</span><h3>Quantity breaks and mix-and-match bundles, without theme hacks.</h3>
-      <dl class="cs-flow">
-        <div><dt>Problem</dt><dd>“We want ‘buy more, save more’ bundles without slow theme hacks or fragile scripts.”</dd></div>
-        <div><dt>Solution</dt><dd>An embedded admin app, a Shopify Function that applies discounts at checkout, and a theme app extension on the product page.</dd></div>
-        <div class="res"><dt>Result</dt><dd data-ph>Average order value up 18% on stores using bundles ${PH("Unverified")}</dd></div>
-      </dl>
-      <a class="arrow-link" href="#/case-studies/bundles-app">Read the case study ${ic("arrow")}</a></div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-row">${secHead("Ongoing support","Keep your apps healthy after launch.","Monthly plans for fixes, API upgrades and small improvements.")}<a class="arrow-link ink rv" href="#/services/shopify-maintenance">Maintenance &amp; support ${ic("arrow")}</a></div>
-  ${plansBlock()}
-</div></section>
-
-<section class="sec bg-surface"><div class="wrap">
   ${secHead("How it works","Clear steps, weekly demos, no surprises.","")}
   ${stepsBlock()}
   <div class="rel" style="margin-top:96px">
@@ -88,7 +69,7 @@ function pageShopify(){
   ${faqBlock(faqs)}
 </div></section>
 
-${ctaBand("Tell us what your store needs.","Book a 15-minute call about your store. You’ll get a straight answer on whether we can help.","Book a 15-min call about your store")}`;
+${ctaBand("Tell us what your store needs.","Book a free call about your store. You’ll get a straight answer on whether we can help.","Book a free call about your store")}`;
 }
 
 /* ---------------------------------------------------------------- AI page */
@@ -112,7 +93,7 @@ function pageAI(){
       <span class="for b rv">${ic("chat")}For Shopify stores and growing businesses</span>
       <h1 class="h1 rv" style="--i:1">AI that answers customers, helps shoppers buy and picks up the phone.</h1>
       <p class="lead rv" style="--i:2">Connected to your own store data, on chat, WhatsApp and phone, with a person always in control.</p>
-      <div class="btns rv" style="--i:3">${bookBtn("Book a 15-min AI demo","btn-primary btn-lg")}<a class="btn btn-outline btn-lg" href="#agents">See the agents ${ic("arrow")}</a></div>
+      <div class="btns rv" style="--i:3">${bookBtn("Book a free AI demo","btn-primary btn-lg")}<a class="btn btn-outline btn-lg" href="#agents">See the agents ${ic("arrow")}</a></div>
       <div class="facts rv" style="--i:4"><div><b>Says it’s an AI</b>Always, with a person on hand</div><div><b>Your data only</b>Not used to train models</div><div><b>Inbound calls</b>At launch</div></div>
     </div>
     <div class="vis-panel b rv" style="--i:2;padding:40px 40px 40px 56px" role="img" aria-label="An AI support chat with handoff to a person, and an AI-answered phone call">
@@ -122,6 +103,9 @@ function pageAI(){
     </div>
   </div>
 </div></section>
+
+${relatedBlock(["ai-studio"],"blue")}
+${reviewsBlock({g:"ai"})}
 
 <section class="sec bg-surface" id="agents"><div class="wrap">
   <div class="sec-row">${secHead("What we build","Three agents for Shopify stores. More for any business.","",{c:"blue"})}
@@ -144,27 +128,14 @@ function pageAI(){
 </div></section>
 
 <section class="sec s-sm"><div class="wrap"><div class="demo rv">
-  <div><span class="eyebrow light" style="color:#7F98FF">Live demo</span><h2 class="h2" style="margin-top:16px">See an agent working on a real Shopify store.</h2><p class="lead" style="margin-top:18px">We’ll show the support bot and shopping agent on our demo store, then talk about what yours would need.</p><div class="btns" style="margin-top:30px">${bookBtn("Book a 15-min AI demo","btn-primary btn-lg")}</div></div>
+  <div><span class="eyebrow light" style="color:#7F98FF">Live demo</span><h2 class="h2" style="margin-top:16px">See an agent working on a real Shopify store.</h2><p class="lead" style="margin-top:18px">We’ll show the support bot and shopping agent on our demo store, then talk about what yours would need.</p><div class="btns" style="margin-top:30px">${bookBtn("Book a free AI demo","btn-primary btn-lg")}</div></div>
   <button class="demo-vid" data-video="showreel" data-ph><div><span class="pl">${ic("play")}</span>Demo store recording<br><small style="color:#6B717B">Placeholder · demo agent in progress (Q8)</small></div></button>
 </div></div></section>
-
-<section class="sec s-md"><div class="wrap">
-  <div class="cs rv">
-    <div class="cs-vis" style="background:var(--blue-50)"><div class="browser" style="width:100%">${mkStudio()}</div></div>
-    <div class="cs-body"><span class="label">Case study · AI for Shopify</span><h3>AI product images and SEO copy for an Australian headwear brand.</h3>
-      <dl class="cs-flow">
-        <div><dt>Problem</dt><dd>“Hundreds of products had thin descriptions and plain photos. Writing them by hand would take months.”</dd></div>
-        <div><dt>Solution</dt><dd>An AI studio that syncs products from Shopify, generates images and SEO copy, and lets the team approve each result.</dd></div>
-        <div class="res"><dt>Result</dt><dd data-ph style="color:var(--blue)">Copy and SEO fields rewritten for the full active catalogue ${PH("To confirm")}</dd></div>
-      </dl>
-      <a class="arrow-link blue" href="#/case-studies/ai-product-studio">Read the case study ${ic("arrow")}</a></div>
-  </div>
-</div></section>
 
 <section class="sec s-md bg-surface"><div class="wrap">
   ${secHead("FAQs","Questions about AI agents.","",{center:true,c:"blue"})}
   ${faqBlock(faqs)}
 </div></section>
 
-${ctaBand("See what an AI agent could do for your store.","Book a 15-minute demo. We’ll show a working agent and tell you honestly whether it fits.","Book a 15-min AI demo")}`;
+${ctaBand("See what an AI agent could do for your store.","Book a free demo. We’ll show a working agent and tell you honestly whether it fits.","Book a free AI demo")}`;
 }

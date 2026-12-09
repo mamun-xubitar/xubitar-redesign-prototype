@@ -1,16 +1,16 @@
 /* ---------------------------------------------------------------- shared blocks */
 const secHead=(eb,title,text="",o={})=>`<div class="sec-head ${o.center?"center":""} rv"><span class="eyebrow ${o.c||""}">${eb}</span><h2 class="h2">${title}</h2>${text?`<p class="lead">${text}</p>`:""}</div>`;
-const bookBtn=(label="Book a 15-min call",cls="btn-primary")=>`<button class="btn ${cls}" data-book>${ic("cal")}${label}</button>`;
+const bookBtn=(label="Book a free call",cls="btn-primary")=>`<button class="btn ${cls}" data-book>${ic("cal")}${label}</button>`;
 /* laptop mock-up: lid with bezel + camera, aluminium deck with thumb scoop, soft floor shadow */
 const device=(m)=>`<div class="device"><div class="dv-lid"><i class="dv-cam"></i><div class="dv-screen">${m()}</div></div><div class="dv-base"><i class="dv-scoop"></i></div><i class="dv-floor"></i></div>`;
-const workHref=w=>{const cs=caseOf(w.id);return cs?`#/case-studies/${cs.slug}`:`#/work/${w.id}`;};
-const tile=(w,i=0)=>{const cs=caseOf(w.id);return `<a class="tile rv" style="--i:${i%3}" href="${workHref(w)}" data-cat="${w.cat.join(" ")}">
-  <div class="cover">${device(w.mock)}${cs?`<span class="cs-badge">${ic("file")}Case study</span>`:""}${w.live?`<span class="live"><i></i>${w.live}</span>`:""}${w.soon?`<span class="live"><i style="background:#E0A93A"></i>${w.soon}</span>`:""}</div>
-  <div class="tile-meta"><div class="tags">${w.tags.map(t=>`<span class="tg ${t[1]}">${t[0]}</span>`).join("")}</div><h3>${w.t}${ic("arrowUR")}</h3><p>${w.d}</p></div></a>`;};
+const workHref=w=>`#/case-studies/${caseOf(w.id).slug}`;
+const tile=(w,i=0)=>`<a class="tile rv" style="--i:${i%3}" href="${workHref(w)}">
+  <div class="cover">${device(w.mock)}<span class="cs-badge">${ic("file")}Case study</span></div>
+  <div class="tile-meta"><div class="tags">${w.tags.map(t=>`<span class="tg ${t[1]}">${t[0]}</span>`).join("")}</div><h3>${w.t}${ic("arrowUR")}</h3><p>${w.d}</p></div></a>`;
 
 /* ---------------------------------------------------------------- how it works: four full-width steps on one line */
 const HOW=[
- {t:"15-minute call",when:"Day 1",you:"Tell us what’s slowing your store or team down",we:"Ask questions and check fit",get:"A straight answer on whether we can help"},
+ {t:"Free one-to-one call",when:"Day 1",you:"Tell us what’s slowing your store or team down",we:"Ask questions and check fit",get:"A straight answer on whether we can help"},
  {t:"Plan & fixed quote",when:"Within 2 business days",ph:1,you:"Review the plan",we:"Write the scope, timeline and price",get:"A written plan and a fixed quote"},
  {t:"Build & weekly demos",when:"Every week",you:"Give feedback each week",we:"Build, test with real data, show progress",get:"Working software you see every week"},
  {t:"Launch & support",when:"Go-live and after",you:"Go live",we:"Monitor, fix, document and train",get:"A handover, docs and an optional support plan"},
@@ -26,7 +26,7 @@ const stepsBlock=()=>`<div class="hiw" data-steps>
   </li>`).join("")}</ol></div>
 `;
 
-const ctaBand=(title="Tell us what your store needs.",text="A 15-minute call is enough to know whether we can help. No slides, no sales script.",cta="Book a 15-min call")=>`<section class="sec s-sm"><div class="wrap"><div class="cta-band rv">
+const ctaBand=(title="Tell us what your store needs.",text="A short free call is enough to know whether we can help. No slides, no sales script.",cta="Book a free call")=>`<section class="sec s-sm"><div class="wrap"><div class="cta-band rv">
   <div><span class="eyebrow light">Let’s talk</span><h2 class="h2" style="margin-top:16px">${title}</h2><p>${text}</p></div>
   <div class="cta-opts">
     <button class="cta-opt main" data-book><span class="ic">${ic("cal")}</span><span style="text-align:left"><b>${cta}</b><small>Pick a time that suits you · Google Meet</small></span>${ic("arrow","go")}</button>
@@ -34,40 +34,51 @@ const ctaBand=(title="Tell us what your store needs.",text="A 15-minute call is 
     <a class="cta-opt" href="mailto:support@xubitar.com"><span class="ic">${ic("mail")}</span><span><b>support@xubitar.com</b><small>We reply within one business day ${PH()}</small></span>${ic("arrow","go")}</a>
   </div></div></div></section>`;
 
+/* big numbers; whole counts animate up when they scroll into view. Values come from content.json (admin panel later) */
+const countB=v=>{const m=String(v).match(/^(\d+)(\+?)$/);return m&&!(+m[1]>1900&&+m[1]<2100)?`<b data-count="${m[1]}" data-suffix="${m[2]}">${v}</b>`:`<b>${v}</b>`;};
+const statsBand=(items,cls="")=>`<section class="stats-band ${cls}"><div class="wrap"><div class="stats-in rv">${items.map(s=>`<div>${countB(s[0])}<span>${s[1]}</span></div>`).join("")}</div></div></section>`;
+
 const faqBlock=(list)=>`<div class="faq rv">${list.map((f,i)=>`<details${i===0?" open":""}><summary>${f[0]}<span class="pm">${ic("plus")}</span></summary><div class="faq-a"><p>${f[1]}</p></div></details>`).join("")}</div>`;
 const crumbs=(items)=>`<nav class="crumbs rv" aria-label="Breadcrumb"><a href="#/">Home</a>${items.map((c,i)=>`${ic("chevR")}${i===items.length-1||!c[1]?`<span>${c[0]}</span>`:`<a href="${c[1]}">${c[0]}</a>`}`).join("")}</nav>`;
 const pageHead=(eb,title,lead,cr,o={})=>`<section class="p-hero ${o.cls||""}" style="padding-bottom:${o.pb||72}px"><div class="wrap">${crumbs(cr)}
   <div class="ph-head"><span class="eyebrow ${o.c||""} rv">${eb}</span><h1 class="h1 rv" style="--i:1;margin-top:20px">${title}</h1>${lead?`<p class="lead rv" style="--i:2;margin-top:22px">${lead}</p>`:""}${o.extra||""}</div></div></section>`;
 
 /* ---------------------------------------------------------------- header with mega menus */
+/* menu items for the nav: the AI overview page stays, but isn't listed in the menus */
+const navItems=g=>g.items.map(S).filter(s=>!(s.pillar&&s.group==="ai"));
 const megaServices=()=>`<div class="mega" id="mm-services" role="region" aria-label="Services"><div class="mega-in">
   <div class="mega-cols">${C.menu.map(g=>`<div class="mcol ${g.c}">
     <div class="mcol-h"><span class="dd-ic ${g.c}">${ic(g.ic)}</span><span><b>${g.label}</b><small>${g.desc}</small></span></div>
-    <ul>${g.items.map(S).map(s=>`<li><a class="mlink" href="${s.href}"><span><b>${s.pillar?(s.group==="ai"?"All AI agents":s.name):s.name}${s.pillar&&s.group==="ai"?`<em>Overview</em>`:""}</b><small>${s.menu}</small></span>${ic("arrow")}</a></li>`).join("")}</ul></div>`).join("")}</div>
+    <ul>${navItems(g).map(s=>`<li><a class="mlink" href="${s.href}"><span><b>${s.name}</b><small>${s.menu}</small></span>${ic("arrow")}</a></li>`).join("")}</ul></div>`).join("")}</div>
   <aside class="mega-side">
     <a class="mcard ink" href="#/case-studies/ai-product-studio"><small>Case study · AI</small><b>AI product images and SEO copy for a whole catalogue</b><span class="mc-go">Read it ${ic("arrow")}</span></a>
-    <a class="mcard" href="#/products">${appIcon("xpreorder")}<span><b>XPreOrder</b><small>Our own Shopify app ${stars}</small></span></a>
     <a class="mcard all" href="#/services"><span class="dd-ic">${ic("grid")}</span><b>All services</b>${ic("arrowUR")}</a>
   </aside></div>
-  <div class="mega-foot"><span>${ic("info")}Not sure which service you need?</span><button class="arrow-link" data-book>Book a 15-min call ${ic("arrow")}</button></div></div>`;
+  <div class="mega-foot"><span>${ic("info")}Not sure which service you need?</span><button class="arrow-link" data-book>Book a free call ${ic("arrow")}</button></div></div>`;
 const megaCases=()=>`<div class="mega" id="mm-cases" role="region" aria-label="Case studies"><div class="mega-in mega-cases">
   ${CASES.map(c=>`<a class="mcase" href="#/case-studies/${c.slug}"><div class="mc-cov ${c.acc==="b"?"b":""}"><div class="browser">${c.hero()}</div></div><span class="tg ${c.tc}">${c.svcShort||c.svc}</span><b>${c.short}</b><small>${c.big[0]} ${c.big[1]}</small></a>`).join("")}
-  <a class="mcase all" href="#/case-studies"><span class="dd-ic">${ic("grid")}</span><b>All case studies &amp; work</b><small>${CASES.length} case studies · ${WORK.length} projects</small>${ic("arrowUR")}</a>
+  <a class="mcase all" href="#/case-studies"><span class="dd-ic">${ic("grid")}</span><b>All case studies</b><small>${C.stats.projects}+ projects shipped</small>${ic("arrowUR")}</a>
+  </div></div>`;
+const PROD_MK={xpreorder:()=>mkXPreOrder(),xocialai:()=>mkXocial()};
+const megaProducts=()=>`<div class="mega" id="mm-products" role="region" aria-label="Our Products"><div class="mega-in mega-cases mega-products">
+  ${C.products.map(p=>`<a class="mcase" href="#/products#${p.id}"><div class="mc-cov ${p.c==="b"?"b":""}"><div class="browser">${PROD_MK[p.id]?PROD_MK[p.id]():""}</div></div><span class="mp-top">${appIcon(p.icon)}<span><b>${p.name}</b><span class="tg ${p.c}">${p.kind}</span></span></span><small>${p.line}</small></a>`).join("")}
+  <a class="mcase all" href="#/products"><span class="dd-ic">${ic("grid")}</span><b>All products</b><small>Built, sold and supported by our team</small>${ic("arrowUR")}</a>
   </div></div>`;
 function header(){
-  const groups=C.menu.map(g=>`<div class="m-grp"><button class="mi" aria-expanded="false" data-acc>${g.label}${ic("chevD")}</button><div class="sub">${g.items.map(S).map(s=>`<a href="${s.href}">${s.pillar&&s.group==="ai"?"All AI agents":s.name}</a>`).join("")}</div></div>`).join("");
+  const groups=C.menu.map(g=>`<div class="m-grp"><button class="mi" aria-expanded="false" data-acc>${g.label}${ic("chevD")}</button><div class="sub">${navItems(g).map(s=>`<a href="${s.href}">${s.name}</a>`).join("")}</div></div>`).join("");
   return `<header class="hdr" id="hdr"><div class="wrap hdr-in">
   <a class="logo" href="#/" aria-label="Xubitar home"><img src="${LOGO}" alt="Xubitar" width="87" height="25"></a>
   <nav class="nav" aria-label="Main">
     <div class="dd mdd" data-mega><a class="nav-link" data-nav="services" href="#/services" aria-haspopup="true" aria-expanded="false" aria-controls="mm-services">Services ${ic("chevD")}</a>${megaServices()}</div>
     <div class="dd mdd" data-mega><a class="nav-link" data-nav="cases" href="#/case-studies" aria-haspopup="true" aria-expanded="false" aria-controls="mm-cases">Case studies ${ic("chevD")}</a>${megaCases()}</div>
-    <a class="nav-link" data-nav="products" href="#/products">Our Products</a>
+    <div class="dd mdd" data-mega><a class="nav-link" data-nav="products" href="#/products" aria-haspopup="true" aria-expanded="false" aria-controls="mm-products">Our Products ${ic("chevD")}</a>${megaProducts()}</div>
     <a class="nav-link" data-nav="blog" href="#/blog">Blog</a>
     <a class="nav-link" data-nav="about" href="#/about">About</a>
+    <a class="nav-link nav-reviews" href="#/#reviews">Reviews</a>
   </nav>
   <div class="hdr-right">
     <a class="btn btn-outline btn-sm" href="#/contact">Contact</a>
-    ${bookBtn("Book a 15-min call","btn-primary btn-sm")}
+    ${bookBtn("Book a free call","btn-primary btn-sm")}
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button>
   </div></div></header>
   <div class="mnav" id="mnav" aria-label="Mobile menu">
@@ -77,9 +88,11 @@ function header(){
     <a class="mi" href="#/products">Our Products ${ic("chevR")}</a>
     <a class="mi" href="#/blog">Blog ${ic("chevR")}</a>
     <a class="mi" href="#/about">About ${ic("chevR")}</a>
+    <a class="mi" href="#/#reviews">Reviews ${ic("chevR")}</a>
+    <a class="mi" href="#/agencies">For agencies ${ic("chevR")}</a>
     <a class="mi" href="#/careers">Careers ${ic("chevR")}</a>
     <a class="mi" href="#/contact">Contact ${ic("chevR")}</a>
-    <div class="mcta">${bookBtn("Book a 15-min call","btn-primary btn-lg")}<a class="btn btn-outline btn-lg" href="mailto:support@xubitar.com">${ic("mail")}support@xubitar.com</a></div>
+    <div class="mcta">${bookBtn("Book a free call","btn-primary btn-lg")}<a class="btn btn-outline btn-lg" href="mailto:support@xubitar.com">${ic("mail")}support@xubitar.com</a></div>
   </div>`;
 }
 function footer(){
@@ -90,8 +103,8 @@ function footer(){
    ${col("Shopify",GROUP("shopify").items.map(S).map(s=>li(s.name.replace("Shopify ",""),s.href)))}
    ${col("AI agents",GROUP("ai").items.map(S).map(s=>li(s.pillar?"All AI agents":s.name,s.href)))}
    ${col("More services",[...GROUP("more").items.map(S).map(s=>li(s.name,s.href)),li("All services","#/services")])}
-   ${col("Company",[li("About","#/about"),li("Case studies","#/case-studies"),li("Our Products","#/products"),li("Careers","#/careers"),li("Blog","#/blog"),li("Contact","#/contact")])}
-   ${col("Contact",[li("support@xubitar.com","mailto:support@xubitar.com"),li("WhatsApp","#",'data-nr="WhatsApp number pending (Q7)."'),li("Book a 15-min call","#","data-book"),`<li><span class="addr" data-ph>Dhaka, Bangladesh</span></li>`])}
+   ${col("Company",[li("About","#/about"),li("Case studies","#/case-studies"),li("Our Products","#/products"),li("For agencies","#/agencies"),li("Careers","#/careers"),li("Blog","#/blog"),li("Contact","#/contact")])}
+   ${col("Contact",[li("support@xubitar.com","mailto:support@xubitar.com"),li("WhatsApp","#",'data-nr="WhatsApp number pending (Q7)."'),li("Book a free call","#","data-book"),`<li><span class="addr" data-ph>Dhaka, Bangladesh</span></li>`])}
   </div>
   <div class="ftr-bot">
     <img src="${LOGO}" alt="Xubitar" width="77" height="22">

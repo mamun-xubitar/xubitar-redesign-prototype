@@ -5,8 +5,8 @@ function chrome(){
   return `
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="bk-t"><div class="modal-box" id="bk">
   <button class="modal-x" data-close aria-label="Close">${ic("x")}</button>
-  <div class="bk-side"><img src="${LOGO}" alt="Xubitar"><div class="who">Xubitar team</div><h3 id="bk-t">Intro call</h3>
-    <ul><li>${ic("clock")}15 min</li><li>${ic("globe")}Google Meet</li><li>${ic("cal")}<span id="bk-when">Pick a day and time</span></li></ul>
+  <div class="bk-side"><img src="${LOGO}" alt="Xubitar"><div class="who">Xubitar team</div><h3 id="bk-t">Free intro call</h3>
+    <ul><li>${ic("globe")}Google Meet</li><li>${ic("cal")}<span id="bk-when">Pick a day and time</span></li></ul>
     <p>A short call about your store or business. You’ll get a straight answer on whether we can help.</p></div>
   <div class="bk-main">
     <div class="bk-q"><h4 id="bk-h">Select a date &amp; time</h4></div>
@@ -25,13 +25,13 @@ function chrome(){
 
 <div class="fab" id="fab"><div class="fab-menu" role="menu">
   <div class="hd"><div class="hd-ag">${C.agents.slice(0,3).map(a=>avatar(a.av)).join("")}</div><b>Talk to the team</b>Usually replies within a few minutes, Sun–Thu.</div>
-  <button class="fab-item" data-tawk><span class="ic tk">${ic("msg")}</span><span>Live chat<small>Chat with a person now</small></span></button>
+  <button class="fab-item" data-tawk><span class="ic tk">${ic("msg")}<i class="pulse" aria-hidden="true"></i></span><span>Live chat<small>Chat with a person now</small></span></button>
   <a class="fab-item" href="#" data-nr="Opens wa.me/&lt;number&gt; with a prefilled message. Number pending (Q7)."><span class="ic wa">${brand("whatsapp","",false)}</span><span>WhatsApp<small>Message us on WhatsApp</small></span></a>
   <a class="fab-item" href="mailto:support@xubitar.com"><span class="ic gm">${brand("gmail","",true)}</span><span>Email<small>support@xubitar.com</small></span></a>
 </div>
 <div class="fab-dock" id="fab-dock">
   <div class="fab-agents" role="group" aria-label="Support team online">${C.agents.slice(0,3).map(a=>`<span class="ag" role="img" aria-label="${a.name}, ${a.role}">${avatar(a.av)}<span class="tip" aria-hidden="true"><b>${a.name}</b>${a.role}</span></span>`).join("")}<span class="ag more" role="img" aria-label="${C.agents.length-3} more on the team">+${C.agents.length-3}<span class="tip" aria-hidden="true"><b>${C.agents.length-3} more on the team</b>${C.agents.slice(3).map(a=>a.name.split(" ")[0]).join(", ")}</span></span></div>
-  <button class="fab-btn" id="fab-btn" data-fab aria-expanded="false" aria-label="Chat with the team"><span class="on"></span>${ic("msg")}<span class="fab-l">Chat</span></button>
+  <button class="fab-btn" id="fab-btn" data-fab aria-expanded="false" aria-label="Chat with the team"><span class="on pulse" aria-hidden="true"></span>${ic("msg")}<span class="fab-l">Chat</span></button>
 </div></div>
 
 <div class="tawk" id="tawk" role="dialog" aria-label="Live chat" aria-hidden="true">

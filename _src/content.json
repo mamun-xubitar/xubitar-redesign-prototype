@@ -1,9 +1,13 @@
 {
   "_note": "Site content for the prototype. Stands in for the admin panel (phase 2). Numbers, names, quotes, prices and dates marked ph are placeholders until confirmed.",
 
+  "stats": {"projects": 116, "since": 2021},
+  "rating": {"platform": "Trustpilot", "score": "", "url": ""},
+  "contact": {"email": "support@xubitar.com", "whatsapp": "+880 1XXX-XXXXXX"},
+
   "menu": [
     {"key": "shopify", "label": "Shopify", "c": "g", "ic": "bag", "desc": "Stores, apps and ongoing care",
-     "items": ["shopify-store-development", "shopify-app-development", "shopify-theme-development", "shopify-migration", "shopify-maintenance"]},
+     "items": ["shopify-app-development", "shopify-store-development", "shopify-theme-development", "shopify-migration", "shopify-maintenance"]},
     {"key": "ai", "label": "AI agents & automation", "c": "b", "ic": "chat", "desc": "AI that answers, sells and runs workflows",
      "items": ["ai-agents-automation", "ai-support-bot", "ai-shopping-agent", "ai-call-agent", "ai-workflow-automation", "rag-chatbots"]},
     {"key": "more", "label": "Behind the scenes", "c": "n", "ic": "layers", "desc": "So you never need a second agency",
@@ -11,16 +15,16 @@
   ],
 
   "services": [
-    {"slug": "shopify-app-development", "group": "shopify", "name": "Shopify App Development", "ic": "apps", "menu": "Custom and public apps, Functions, checkout", "pillar": true, "points": ["Custom and public Shopify apps", "Shopify Functions and checkout extensions", "App Store listing, billing and support"]},
+    {"slug": "shopify-app-development", "group": "shopify", "name": "Shopify App Development", "ic": "apps", "menu": "Custom apps, public apps, third-party app integration", "video": "review-bundles", "pillar": true, "points": ["Custom and public Shopify apps", "Shopify Functions and checkout extensions", "Third-party app integration"]},
     {"slug": "ai-agents-automation", "group": "ai", "name": "AI Agents & Automation", "ic": "zap", "menu": "Overview: every AI agent we build", "pillar": true, "points": ["Support, shopping and call agents", "Workflow automation with n8n", "Grounded on your own store data"]},
 
     {"slug": "shopify-store-development", "group": "shopify", "name": "Shopify Store Development", "ic": "store", "menu": "New stores and rebuilds on Online Store 2.0",
-     "vis": "storefront", "for": "For brands launching or rebuilding on Shopify",
+     "vis": "storefront", "video": "review-store", "for": "For brands launching or rebuilding on Shopify",
      "h1": "A Shopify store that’s fast, easy to run and built to sell.",
-     "lead": "New stores and full rebuilds on Online Store 2.0: clean theme code, the apps you actually need, and a team that knows how to edit every page.",
+     "lead": "New stores and full rebuilds on Online Store 2.0: clean theme code, third-party app integration, and a team that knows how to edit every page.",
      "facts": [["Online Store 2.0", "Sections everywhere"], ["Core Web Vitals", "Checked before launch"], ["Handover", "Docs and training"]],
      "problems": [["Our store looks like every other theme.", "The brand gets lost in a template nobody adjusted."], ["Editing a page needs a developer.", "Hard-coded sections mean every change is a ticket."], ["Twenty apps, one slow store.", "Each app adds scripts, and mobile speed drops."], ["Launch keeps slipping.", "No plan, no owner, and the content isn’t ready."]],
-     "offers": [["store", "New Shopify stores", "From design files to a live store, with products, collections and policies set up."], ["refresh", "Store rebuilds", "Move an ageing theme to Online Store 2.0 without losing SEO or sales."], ["layers", "Custom sections", "Sections and blocks your team can reorder and edit in the theme editor."], ["globe", "Markets and languages", "Currencies, languages and domains with Shopify Markets."], ["card", "Checkout set-up", "Payments, shipping rules, taxes and checkout branding."], ["gauge", "Speed from day one", "Lean code, optimised images and only the apps you need."], ["box", "B2B and wholesale", "Price lists, company accounts and quick order forms."], ["file", "Training and docs", "A recorded walk-through and a short guide for your team."]],
+     "offers": [["store", "New Shopify stores", "From design files to a live store, with products, collections and policies set up."], ["refresh", "Store rebuilds", "Move an ageing theme to Online Store 2.0 without losing SEO or sales."], ["layers", "Theme customisation", "Layouts, sections and blocks your team can reorder and edit in the theme editor."], ["link", "Third-party app integration", "Reviews, email, subscriptions, ERP and other apps connected and working together."], ["globe", "Markets and languages", "Currencies, languages and domains with Shopify Markets."], ["card", "Checkout set-up", "Payments, shipping rules, taxes and checkout branding."], ["gauge", "Speed from day one", "Lean code, optimised images and only the apps you need."], ["box", "B2B and wholesale", "Price lists, company accounts and quick order forms."], ["file", "Training and docs", "A recorded walk-through and a short guide for your team."]],
      "work": ["design-centre", "bundles"], "case": null,
      "tools": ["Shopify", "Liquid", "Online Store 2.0", "Shopify Markets", "Figma", "Theme Check"],
      "faqs": [["How long does a new store take?", "Most stores take 4 to 8 weeks, depending on design, products and integrations. You get a fixed plan and quote after the first call."], ["Do you design the store too?", "Yes. We can work from your designer’s files or design it with you in Figma first."], ["Can you move our products and customers?", "Yes. Products, customers, orders and redirects are part of every rebuild or migration."], ["Will we be able to edit the store ourselves?", "Yes. Every page is built with sections and blocks, and we train your team before launch."]]},
@@ -57,7 +61,7 @@
      "plans": true,
      "problems": [["Our developer disappeared.", "No one knows how the custom code works."], ["Things break after app updates.", "And you notice only when customers complain."], ["Small changes wait for weeks.", "Every job needs a new quote and a new freelancer."], ["Our app falls behind Shopify’s API.", "Each quarter brings a new API version to support."]],
      "offers": [["refresh", "Bug fixes", "Theme, app and checkout issues fixed fast."], ["code", "Small improvements", "New sections, tweaks and features each month."], ["bell", "Monitoring", "Uptime, errors and failed webhooks alert us first."], ["apps", "API upgrades", "Custom apps kept on a supported API version."], ["gauge", "Speed checks", "Monthly Core Web Vitals check and clean-up."], ["file", "Monthly report", "What we did, hours used and what’s next."]],
-     "work": ["xpreorder", "bundles"], "case": "bundles-app",
+     "work": ["bundles"], "case": "bundles-app",
      "tools": ["Shopify", "Sentry", "Better Uptime", "GitHub", "Linear", "Slack"],
      "faqs": [["What happens to unused hours?", "Up to 25% roll over to the next month. Prices and terms are still to be confirmed."], ["Can we change plans?", "Yes, up or down, from the next month."], ["Do you support stores you didn’t build?", "Yes. We start with a short audit so we know the code before we change it."], ["How fast do you respond?", "Response times depend on the plan and are written into the agreement."]]},
 
@@ -68,7 +72,7 @@
      "facts": [["Says it’s an AI", "With a person one tap away"], ["Your data only", "Store, policies, helpdesk"], ["Chat & WhatsApp", "One bot, both channels"]],
      "problems": [["The inbox never empties.", "The same five questions, all day, every day."], ["Customers wait until morning.", "Night and weekend messages wait for hours."], ["Our chatbot makes things up.", "Generic bots guess when they don’t know."], ["Handoffs lose the context.", "Customers repeat themselves to a person."]],
      "offers": [["box", "Order status", "Looks up orders and tracking in Shopify."], ["refresh", "Returns and exchanges", "Explains the policy and starts a return."], ["book", "Product questions", "Answers from your catalogue and size charts."], ["user", "Human handoff", "Passes the chat with full context to your helpdesk."], ["globe", "Languages", "Answers in the customer’s language."], ["chart", "Reports", "What customers ask, what was solved, what wasn’t."]],
-     "work": ["demo-agent", "ai-studio"], "case": "ai-product-studio",
+     "work": ["ai-studio"], "case": "ai-product-studio",
      "tools": ["OpenAI", "Shopify Admin GraphQL API", "Gorgias / Zendesk", "WhatsApp Business API", "tawk.to"],
      "faqs": [["Will customers know it’s an AI?", "Yes. It always says so and offers a person."], ["What if it doesn’t know the answer?", "It says so and hands the chat to your team. It doesn’t guess prices, discounts or promises."], ["Which helpdesks does it work with?", "Gorgias, Zendesk, Freshdesk, tawk.to and email. Others on request."], ["How long does set-up take?", "Usually 2 to 4 weeks, including testing on real questions from your store."]]},
 
@@ -79,7 +83,7 @@
      "facts": [["Plain-language search", "“Gift for a hiker under $60”"], ["Size and fit", "From your size charts"], ["Adds to cart", "Ready for checkout"]],
      "problems": [["Shoppers can’t find the right product.", "Filters and search miss what they mean."], ["Sizing questions stop sales.", "Uncertain shoppers leave instead of asking."], ["Our best products stay hidden.", "Big catalogues bury good matches."], ["Returns are high.", "Customers buy the wrong size or the wrong product."]],
      "offers": [["search", "Product finder", "Understands needs, budget and use."], ["layers", "Compare products", "Side-by-side answers on features and price."], ["user", "Size and fit", "Uses your size charts and reviews."], ["cart", "Add to cart", "Adds the chosen variant, ready to check out."], ["zap", "Bundles and upsells", "Suggests sets and add-ons that make sense."], ["chart", "Insights", "What shoppers ask for that you don’t sell yet."]],
-     "work": ["demo-agent", "bundles"], "case": null,
+     "work": ["bundles"], "case": null,
      "tools": ["Shopify Storefront API", "Shopify agent tools", "OpenAI", "Vector search", "Theme app extension"],
      "faqs": [["Does it work with our theme?", "Yes. It’s added as a theme app block, with no code changes to your theme."], ["Can it recommend products that are out of stock?", "No. It checks stock and variants before suggesting anything."], ["Does it slow down the store?", "No. It loads after the page and only when a shopper opens it."]]},
 
@@ -90,7 +94,7 @@
      "facts": [["Inbound calls", "At launch"], ["Says it’s an AI", "At the start of every call"], ["Call summaries", "Sent to your team"]],
      "problems": [["We miss calls after hours.", "Every missed call can be a lost order."], ["Staff answer the same questions.", "Opening hours, order status, delivery times."], ["Callers wait on hold.", "Busy hours mean long queues."], ["Messages get lost.", "Notes on paper, no follow-up."]],
      "offers": [["phone", "Answers calls", "In a natural voice, in your brand’s tone."], ["box", "Order lookups", "Reads out order status and tracking."], ["send", "SMS links", "Texts tracking, booking or payment links."], ["user", "Transfers to people", "Forwards calls by rule or on request."], ["file", "Call summaries", "Summary and transcript in your inbox or CRM."], ["shield", "Consent rules", "Follows call-recording consent rules."]],
-     "work": ["demo-agent"], "case": null,
+     "work": [], "case": null,
      "tools": ["Twilio", "OpenAI Realtime", "ElevenLabs", "Shopify Admin GraphQL API", "HubSpot"],
      "faqs": [["Can it make outbound calls?", "Not at launch. Outbound AI calls need prior consent in many places, including the US."], ["Can callers ask for a person?", "Yes, at any time. The call is forwarded or a message is taken."], ["Which phone numbers work?", "Your existing number can forward to the agent, or we set up a new one."]]},
 
@@ -112,7 +116,7 @@
      "facts": [["Cites sources", "Every answer"], ["Access rules", "People see only their documents"], ["Stays current", "Syncs when documents change"]],
      "problems": [["The same questions reach the team.", "Answers exist, but nobody finds them."], ["Our help centre is hard to search.", "Keyword search misses what people mean."], ["New staff take months to ramp up.", "Knowledge sits in people’s heads."], ["We don’t trust AI answers.", "Generic chatbots can’t show where an answer came from."]],
      "offers": [["book", "Help centre bot", "Answers customers from your help articles."], ["users", "Internal assistant", "Answers staff from wikis, drives and manuals."], ["file", "Policy and HR Q&A", "Clear answers with the exact clause cited."], ["lock", "Access control", "Respects who can see which documents."], ["refresh", "Auto sync", "Notion, Google Drive, Confluence and more."], ["chart", "Gaps report", "Questions with no good answer in your docs."]],
-     "work": ["ai-studio", "demo-agent"], "case": "ai-product-studio",
+     "work": ["ai-studio"], "case": "ai-product-studio",
      "tools": ["OpenAI", "pgvector", "LangChain", "Notion", "Google Drive", "Next.js"],
      "faqs": [["Is our data used to train AI models?", "No. Client data isn’t used to train models, and we sign a data processing agreement."], ["Which documents can it use?", "PDFs, Word files, web pages, Notion, Google Drive, Confluence and help centres."], ["What if the answer isn’t in the documents?", "It says it doesn’t know and suggests who to ask."]]},
 
@@ -134,7 +138,7 @@
      "facts": [["Core Web Vitals", "LCP, INP, CLS"], ["Before & after", "Real-user data"], ["No redesign needed", "Same store, faster"]],
      "problems": [["Mobile pages take seconds to load.", "Shoppers leave before the product appears."], ["Apps we removed left code behind.", "Old scripts still load on every page."], ["Google Search Console shows red.", "Poor Core Web Vitals on key pages."], ["We don’t know what’s slow.", "Speed scores change and nobody explains why."]],
      "offers": [["gauge", "Speed audit", "A prioritised list of what slows each template."], ["apps", "App clean-up", "Remove unused apps and leftover code."], ["img", "Images and fonts", "Modern formats, right sizes, fewer font files."], ["code", "Theme code", "Lazy loading, fewer scripts, faster rendering."], ["chart", "Real-user monitoring", "Track Core Web Vitals after the fixes."], ["file", "Before & after report", "What changed and the numbers that prove it."]],
-     "work": ["xpreorder", "bundles"], "case": null,
+     "work": ["bundles"], "case": null,
      "tools": ["PageSpeed Insights", "Chrome UX Report", "Lighthouse", "WebPageTest", "Shopify Theme Inspector"],
      "faqs": [["Do you guarantee a score?", "No one honestly can. We guarantee the audit, the fixes we agree on and a before-and-after report."], ["Will we lose features?", "No. We remove only what’s unused or replace it with a lighter option you approve."], ["How long does it take?", "An audit takes about a week. Fixes usually take 1 to 3 weeks."]]},
 
@@ -145,7 +149,7 @@
      "facts": [["GA4 & server-side", "Tracking that holds up"], ["One dashboard", "Store, ads, email"], ["Weekly report", "Sent automatically"]],
      "problems": [["GA4 and Shopify never match.", "Two numbers, no answer."], ["Ad platforms over-report sales.", "Budgets follow the wrong numbers."], ["Reports take hours to build.", "Exports, spreadsheets and copy-paste."], ["Tracking broke after checkout changes.", "Purchases stopped showing up."]],
      "offers": [["chart", "GA4 set-up", "Events, conversions and e-commerce tracking."], ["shield", "Server-side tracking", "Accurate purchases with consent handled."], ["layers", "Dashboards", "Looker Studio or a custom dashboard."], ["mail", "Weekly reports", "Key numbers sent to email or Slack."], ["test", "Tracking audit", "What’s broken, missing or double-counted."], ["users", "Customer insights", "Repeat rate, cohorts and lifetime value."]],
-     "work": ["order-hub", "xocialai"], "case": null,
+     "work": ["order-hub"], "case": null,
      "tools": ["Google Analytics 4", "Google Tag Manager", "Shopify Customer Events", "Looker Studio", "BigQuery"],
      "faqs": [["Why don’t GA4 and Shopify match?", "Consent, ad blockers and attribution rules. We reduce the gap and explain what’s left."], ["Do you handle cookie consent?", "Yes. Tracking follows your consent banner and Shopify’s Customer Privacy API."], ["Can we get one dashboard for everything?", "Yes. Store, ads and email data can sit in one dashboard."]]},
 
@@ -176,21 +180,27 @@
   ],
 
   "reviews": [
-    {"q": "Every order from every store is in one place, and the team knows exactly what to do next.", "name": "Operations lead", "co": "Australian headwear supplier", "src": "Custom software", "ini": "OL"},
-    {"type": "video", "name": "Founder, apparel brand", "co": "How the bundles app lifted order value", "dur": "1:42", "vid": "review-bundles", "tone": "g"},
-    {"q": "Bundles set up in minutes, and checkout just works.", "name": "Founder", "co": "Shopify apparel brand", "src": "Shopify app", "ini": "F"},
-    {"q": "We review and approve; the studio does the heavy lifting.", "name": "Ecommerce manager", "co": "Australian headwear brand", "src": "AI studio", "ini": "EM"},
-    {"q": "Adding a new supplier is now a setting, not a project.", "name": "Operations manager", "co": "Promotional products retailer", "src": "Integrations", "ini": "OM"},
-    {"type": "video", "name": "Ecommerce manager", "co": "AI product studio, one year in", "dur": "2:05", "vid": "review-studio", "tone": "b"},
-    {"q": "Clear plan, a fixed quote and a demo every week. No surprises.", "name": "Head of ecommerce", "co": "Outdoor gear store", "src": "Shopify store", "ini": "HE"},
-    {"q": "Preorders with deposits were live the same afternoon. Support replied within the hour.", "name": "Store owner", "co": "XPreOrder user", "src": "Shopify App Store", "ini": "SO"}
+    {"q": "Every order from every store is in one place, and the team knows exactly what to do next.", "name": "Operations lead", "co": "Australian headwear supplier", "src": "Custom software", "ini": "OL", "g": "more"},
+    {"type": "video", "name": "Founder, apparel brand", "co": "How the bundles app lifted order value", "dur": "1:42", "vid": "review-bundles", "tone": "g", "g": "shopify"},
+    {"q": "Bundles set up in minutes, and checkout just works.", "name": "Founder", "co": "Shopify apparel brand", "src": "Shopify app", "ini": "F", "g": "shopify"},
+    {"q": "We review and approve; the studio does the heavy lifting.", "name": "Ecommerce manager", "co": "Australian headwear brand", "src": "AI studio", "ini": "EM", "g": "ai"},
+    {"q": "Adding a new supplier is now a setting, not a project.", "name": "Operations manager", "co": "Promotional products retailer", "src": "Integrations", "ini": "OM", "g": "more"},
+    {"type": "video", "name": "Ecommerce manager", "co": "AI product studio, one year in", "dur": "2:05", "vid": "review-studio", "tone": "b", "g": "ai"},
+    {"q": "Clear plan, a fixed quote and a demo every week. No surprises.", "name": "Head of ecommerce", "co": "Outdoor gear store", "src": "Shopify store", "ini": "HE", "g": "shopify"},
+    {"q": "Preorders with deposits were live the same afternoon. Support replied within the hour.", "name": "Store owner", "co": "XPreOrder user", "src": "Shopify App Store", "ini": "SO", "g": "shopify"}
   ],
 
   "videos": {
     "showreel": {"title": "Xubitar in 60 seconds", "sub": "Shopify apps and AI agents we’ve built, and how we work", "dur": 64, "yt": ""},
     "work": {"title": "A walk through our work", "sub": "Apps, AI tools and systems we’ve shipped", "dur": 92, "yt": ""},
-    "review-bundles": {"title": "Client review: bundles app", "sub": "Founder, Shopify apparel brand", "dur": 102, "yt": ""},
-    "review-studio": {"title": "Client review: AI product studio", "sub": "Ecommerce manager, Australian headwear brand", "dur": 125, "yt": ""}
+    "review-home": {"title": "Client review: working with Xubitar", "sub": "Founder, Shopify apparel brand", "dur": 88, "yt": "", "av": 1, "mk": "bundles",
+     "q": ["We needed a feature no app on the store could do. Xubitar built it, and it just works.", "A demo every week, straight answers, and support that replies within the hour."]},
+    "review-bundles": {"title": "Client review: bundles app", "sub": "Founder, Shopify apparel brand", "dur": 102, "yt": "", "av": 1, "mk": "bundles",
+     "q": ["Bundles set up in minutes, and checkout just works.", "Our average order value went up in the first month."]},
+    "review-studio": {"title": "Client review: AI product studio", "sub": "Ecommerce manager, Australian headwear brand", "dur": 125, "yt": "", "av": 2, "mk": "studio",
+     "q": ["We review and approve; the studio does the heavy lifting.", "Hundreds of products now have proper photos and descriptions."]},
+    "review-store": {"title": "Client review: new Shopify store", "sub": "Head of ecommerce, outdoor gear store", "dur": 94, "yt": "", "av": 3, "mk": "store",
+     "q": ["Clear plan, a fixed quote and a demo every week. No surprises.", "Our team edits every page now, without calling a developer."]}
   },
 
   "products": [
@@ -205,9 +215,11 @@
   ],
 
   "about": {
-    "stats": [["2019", "Founded in Dhaka"], ["60+", "Projects shipped"], ["5.0", "XPreOrder rating"], ["12", "People on the team"]],
+    "stats": [["2021", "Working since"], ["116+", "Projects shipped"], ["5.0", "XPreOrder rating"], ["12", "People on the team"]],
+    "mission": ["Build Shopify apps and AI agents that do real work for merchants.", "We solve what off-the-shelf apps can’t, with a clear plan, a demo every week and a person always in control."],
+    "vision": ["To be the team merchants and agencies trust first for custom Shopify apps and practical AI.", "Known for software that keeps working long after launch, and for straight answers along the way."],
     "values": [["eye", "Straight answers", "If we can’t help, we say so on the first call."], ["cal", "Weekly demos", "You see working software every week, not slides."], ["shield", "Built to last", "Tested, documented and kept up to date with Shopify."], ["lock", "Your code, your data", "No lock-in. Accounts and code stay with you."]],
-    "timeline": [["2019", "Xubitar starts", "A small team building web apps for clients in Australia and the UK."], ["2021", "First Shopify apps", "Custom apps and integrations for Shopify merchants."], ["2024", "XPreOrder launches", "Our own public app on the Shopify App Store."], ["2025", "AI agents", "Support bots, AI studios and XocialAI, our AI social media manager."], ["2026", "Shopify apps and AI agents", "One focus: apps and AI that do real work in your store."]],
+    "timeline": [["2021", "Xubitar starts", "A small team building web apps, Shopify apps and integrations for clients in Australia and the UK."], ["2024", "XPreOrder launches", "Our own public app on the Shopify App Store."], ["2025", "AI agents", "Support bots, AI studios and XocialAI, our AI social media manager."], ["2026", "Shopify apps and AI agents", "One focus: apps and AI that do real work in your store."]],
     "team": [["Mamun", "Founder & lead developer", 1], ["Samsul Islam", "Operations", 3], ["Sara Rahman", "Support lead", 0], ["Nadia Karim", "AI engineer", 2], ["Rafi Ahmed", "Shopify developer", 1], ["Tanvir Hasan", "Project manager", 3], ["Imran Hossain", "Shopify developer", 4], ["Farhana Akter", "Designer", 2]]
   },
 

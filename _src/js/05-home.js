@@ -1,14 +1,14 @@
 /* ================================================================ PAGES */
 function pageHome(){
   return `
-<section class="hero" data-hero aria-label="Introduction. Click anywhere outside the buttons to play a 60-second video."><div class="wrap hero-grid">
+<section class="hero" data-hero="review-home" aria-label="Introduction. Click anywhere outside the buttons to play a client video review."><div class="wrap hero-grid">
   <div>
     <span class="pill rv"><span class="tag">${ic("bag")}For Shopify merchants</span><span class="pill-t">Shopify app &amp; store development · AI agents</span></span>
     <h1 class="h1 rv" style="--i:1">Shopify apps and AI agents, built for your store.</h1>
     <p class="lead rv" style="--i:2">We build custom Shopify apps and integrations, and add AI that answers shoppers, picks up calls and takes busywork off your team.</p>
-    <div class="btns rv" style="--i:3">${bookBtn("Book a 15-min call","btn-primary btn-lg")}<span class="btn-split btn-lg"><button class="play-mini" data-video="work" aria-label="Play a short video of our work">${ic("play")}</button><a href="#/case-studies">See our work ${ic("arrow")}</a></span></div>
+    <div class="btns rv" style="--i:3">${bookBtn("Book a free call","btn-primary btn-lg")}<span class="btn-split btn-lg"><button class="play-mini" data-video="work" aria-label="Play a short video of our work">${ic("play")}</button><a href="#/case-studies">See our work ${ic("arrow")}</a></span></div>
     <div class="trust rv" style="--i:4">
-      <span class="it">${stars}<span><b>5.0</b> · XPreOrder on the Shopify App Store</span></span>
+      ${heroRating()}
     </div>
   </div>
   <div class="hv" aria-label="A Shopify store with an AI assistant answering a shopper and an AI call card">
@@ -44,14 +44,9 @@ function pageHome(){
   <div class="proof-r">${appIcon("xpreorder")}<span class="t"><b>XPreOrder ${stars}</b>5.0 · our app on the Shopify App Store</span></div>
 </div></div>
 
-<section class="sec"><div class="wrap">
-  <div class="sec-row">${secHead("Selected work","Real Shopify apps and tools, shipped.","From public App Store apps to multi-store order systems.")}<a class="arrow-link ink rv" href="#/case-studies">See all work ${ic("arrow")}</a></div>
-  <div class="work-grid">${["xpreorder","bundles","ai-studio","order-hub","importer","xocialai"].map((id,i)=>tile(W(id),i)).join("")}</div>
-</div></section>
-
 <section class="sec bg-surface"><div class="wrap">
   <div class="sec-row">${secHead("What we do","Two things, done properly.","Shopify apps and AI agents lead. Integrations, speed, analytics and custom software sit behind them, so you never need a second agency.")}
-    <button class="vid-teaser rv" data-video="showreel"><span class="vt-thumb"><span class="vt-play">${ic("play")}</span><span class="vt-dur">1:04</span></span><span><b>Xubitar in 60 seconds</b><small>What we build, and how we work</small></span></button></div>
+    <button class="vid-teaser rv" data-video="review-bundles" data-ph><span class="vt-thumb person">${avatar(1)}<span class="vt-play">${ic("play")}</span><span class="vt-dur">1:42</span></span><span>${stars}<b>Client video review</b><small>A merchant on working with us</small></span></button></div>
   <div class="pillars">
     <a class="pillar g rv" href="#/services/shopify-app-development">
       <span class="num">01 · Shopify</span>
@@ -76,7 +71,14 @@ function pageHome(){
       </div>
     </a>
   </div>
-  <div class="support-row">${GROUP("more").items.map(S).map((s,i)=>`<a class="srv rv" style="--i:${i}" href="${s.href}"><span class="ic">${ic(s.ic)}</span><h4>${s.name}${ic("arrow")}</h4><p>${s.d}</p></a>`).join("")}</div>
+  <div class="support-row">${GROUP("more").items.map(S).map((s,i)=>`<a class="srv rv" style="--i:${i}" href="${s.href}"><span class="ic">${ic(s.ic)}</span><h4>${s.name}${ic("arrow")}</h4><p>${s.menu}</p></a>`).join("")}</div>
+</div></section>
+
+${statsBand(homeStats())}
+
+<section class="sec"><div class="wrap">
+  <div class="sec-row">${secHead("Selected work","Real Shopify apps and tools, shipped.","From checkout apps to multi-store order systems.")}<a class="arrow-link ink rv" href="#/case-studies">All case studies ${ic("arrow")}</a></div>
+  <div class="work-grid">${["bundles","ai-studio","order-hub"].map((id,i)=>tile(W(id),i)).join("")}</div>
 </div></section>
 
 <section class="sec bg-ink" id="ai-action"><div class="wrap ai-wrap">
@@ -110,21 +112,37 @@ function pageHome(){
   </div>
 </div></section>
 
-${reviewsBlock()}
+${reviewsBlock({id:"reviews"})}
 
 ${ctaBand()}`;
 }
 
+/* hero rating line: an outside review platform when one is set in content.json, else our App Store rating */
+function heroRating(){
+  const r=C.rating;
+  if(r&&r.platform) return r.score?`<span class="it">${stars}<span><b>${r.score}</b> · ${r.platform}</span></span>`
+    :`<span class="it tba" data-ph>${stars}<span><b>${r.platform}</b> score goes here (not set yet)</span></span>`;
+  return `<span class="it">${stars}<span><b>5.0</b> · XPreOrder on the Shopify App Store</span></span>`;
+}
+const homeStats=()=>[[`${C.stats.projects}+`,"projects shipped"],[String(C.stats.since),"working since"],["2","products we run"],["5.0","XPreOrder rating"]];
+
 /* ---------------------------------------------------------------- reviews carousel (auto-scroll, pause on hover, drag) */
 const reviewCard=(r)=>r.type==="video"?`<button class="rvc vid ${r.tone}" data-video="${r.vid}" aria-label="Play video review: ${r.name}">
-    <span class="rv-thumb"><span class="rv-cap">${cap(r.tone==="b"?"#1F2A44":"#3B4A3F",r.tone==="b"?"#16203A":"#2A362E")}</span><span class="vt-play">${ic("play")}</span><span class="vt-dur">${r.dur}</span><span class="rv-yt">${brand("youtube","",true)}Video review</span></span>
+    <span class="rv-thumb"><span class="rv-cap">${cap(r.tone==="b"?"#1F2A44":"#3B4A3F",r.tone==="b"?"#16203A":"#2A362E")}</span><span class="rv-stars">${stars}</span><span class="vt-play">${ic("play")}</span><span class="vt-dur">${r.dur}</span><span class="rv-yt">${brand("youtube","",true)}Video review</span></span>
     <span class="rv-who"><b>${r.name}</b><small>${r.co}</small></span></button>`
  :`<figure class="rvc" data-ph><div class="rv-top">${stars}<span class="rv-src">${r.src}</span></div><blockquote>“${r.q}”</blockquote>
     <figcaption class="who"><span class="ini">${r.ini}</span><span><b>${r.name}</b><span>${r.co}</span></span></figcaption></figure>`;
-const reviewsBlock=()=>`<section class="sec s-md reviews"><div class="wrap">
-  <div class="sec-row">${secHead("What clients say","Merchants who work with us.","")}
+/* o.g limits reviews to one service group; the section is left out when there are none. Under 4 cards it is a still row. */
+function reviewsBlock(o={}){
+  const list=o.g?C.reviews.filter(r=>r.g===o.g):C.reviews;
+  if(!list.length) return "";
+  const move=list.length>=4;
+  return `<section class="sec s-md reviews"${o.id?` id="${o.id}"`:""}><div class="wrap">
+  <div class="sec-row">${secHead("What clients say","What merchants say about our work.","",{c:o.g==="ai"?"blue":""})}
     <div class="rv-ctl rv"><div class="rv-agg">${appIcon("xpreorder")}<span><b>5.0 ${stars}</b><small>XPreOrder · Shopify App Store</small></span></div>
-      <div class="rv-btns"><button class="rv-arrow" data-rv="-1" aria-label="Previous reviews">${ic("chevL")}</button><button class="rv-arrow" data-rv="1" aria-label="Next reviews">${ic("chevR")}</button></div></div></div></div>
-  <div class="rv-viewport rv" id="rv-vp" aria-roledescription="carousel" aria-label="Client reviews. Moves slowly; hover to pause, drag to browse."><div class="rv-track" id="rv-track">${C.reviews.map(reviewCard).join("")}</div></div>
+      ${move?`<div class="rv-btns"><button class="rv-arrow" data-rv="-1" aria-label="Previous reviews">${ic("chevL")}</button><button class="rv-arrow" data-rv="1" aria-label="Next reviews">${ic("chevR")}</button></div>`:""}</div></div></div>
+  ${move?`<div class="rv-viewport rv" id="rv-vp" aria-roledescription="carousel" aria-label="Client reviews. Moves slowly; hover to pause, drag to browse."><div class="rv-track" id="rv-track">${list.map(reviewCard).join("")}</div></div>`
+        :`<div class="wrap"><div class="rv-static rv">${list.map(reviewCard).join("")}</div></div>`}
   <div class="wrap"><p class="note-bar rv">${ic("info")}Prototype note: quotes and video reviews are placeholders. This section stays hidden at launch until real, permitted reviews exist.</p></div>
 </section>`;
+}

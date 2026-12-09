@@ -1019,9 +1019,9 @@ a.csc:hover .csc-res .go{background:var(--ink);border-color:var(--ink);color:#ff
 .play-mini svg{width:14px;height:14px;margin-left:2px}
 .play-mini:hover{background:var(--green);transform:scale(1.05)}
 .play-mini::after{content:"";position:absolute;inset:-3px;border-radius:12px;border:1.5px solid var(--green);opacity:0;animation:ring 2.4s ease-out 1.5s infinite}
-.hero{position:relative}
-.hero.has-cur,.hero.has-cur *{cursor:none}
-.hero.has-cur :is(a,button,input,select,textarea,label,[data-cap]),.hero.has-cur :is(a,button,input,label) *{cursor:pointer}
+.hero,.p-hero[data-hero]{position:relative}
+:is(.hero,.p-hero).has-cur,:is(.hero,.p-hero).has-cur *{cursor:none}
+:is(.hero,.p-hero).has-cur :is(a,button,input,select,textarea,label,[data-cap]),:is(.hero,.p-hero).has-cur :is(a,button,input,label) *{cursor:pointer}
 .play-cur{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:flex;align-items:center;gap:10px;margin:-36px 0 0 -36px;opacity:0;transition:opacity .15s;will-change:transform}
 .play-cur .pc-b{width:72px;height:72px;border-radius:50%;background:rgba(11,12,15,.88);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(11,12,15,.5),0 0 0 6px rgba(255,255,255,.55);transform:scale(.6);transition:transform .2s var(--ease);backdrop-filter:blur(6px)}
 .play-cur .pc-b svg{width:22px;height:22px;margin-left:4px}
@@ -1684,3 +1684,167 @@ a.biz-c .arrow-link{margin-top:auto;padding-top:10px}
 .ph-compact{padding-top:28px}
 .ph-compact .h1{font-size:clamp(32px,3.3vw,46px);max-width:900px}
 .ph-compact .h1+.lead{margin-top:14px!important}
+
+/* ================================================================ round 3 (client call, 8 Dec) */
+/* header: Reviews link drops out before the bar gets tight */
+@media (max-width:1180px){ .nav .nav-reviews{display:none} }
+#reviews{scroll-margin-top:72px}
+
+/* services mega menu: smaller case card, two product cards */
+.mega-side .mcard.ink{flex:1 1 auto;min-height:0;padding:14px 16px;gap:10px}
+.mega-side .mcard.ink b{font-size:14.5px;line-height:1.3}
+
+/* client video review: teaser, and stars on video cards */
+.vt-thumb.person{background:#E9EEF7;overflow:hidden}
+.vt-thumb.person>.avatar{position:absolute;inset:0;width:100%;height:100%}
+.vt-thumb.person .vt-play,.vt-thumb.person .vt-dur{z-index:1}
+.vt-thumb.person .vt-play{position:relative;box-shadow:0 4px 14px rgba(11,12,15,.3)}
+.vid-teaser .stars{margin-bottom:4px}
+.rv-thumb .rv-stars{position:absolute;left:10px;top:10px;z-index:1;padding:6px 10px;border-radius:99px;background:#fff;box-shadow:var(--sh)}
+.rv-static{display:flex;flex-wrap:wrap;gap:20px;padding:6px 0 10px}
+
+/* big animated numbers */
+.stats-band{padding:56px 0;border-bottom:1px solid var(--line)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stats-in div{text-align:center}
+.stats-in b{display:block;font-size:clamp(44px,5.4vw,76px);line-height:1;letter-spacing:-.045em;font-weight:600;font-variant-numeric:tabular-nums}
+.stats-in span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+.stats-band.lg{padding:72px 0;background:var(--surface);border-top:1px solid var(--line)}
+.stats-band.lg b{font-size:clamp(52px,7vw,104px);color:var(--green)}
+.ab-stats b{font-variant-numeric:tabular-nums}
+
+/* a grid with 6 or 9 items uses three columns, so no empty cell shows */
+@media (min-width:1141px){ .offers.c3{grid-template-columns:repeat(3,1fr)} }
+
+/* case study detail */
+.cs-sub{font-size:15px;font-weight:600;margin:36px 0 16px}
+.cs-approach{border-top:1px solid var(--line)}
+.cs-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:28px}
+.cs-steps li{display:flex;gap:20px}
+.cs-steps li>span{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);background:var(--green-tint);color:var(--green)}
+.csp.b .cs-steps li>span{background:var(--blue-tint);color:var(--blue)}
+.cs-steps h4{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.cs-steps p{margin-top:6px;color:var(--muted);line-height:1.55}
+.cs-quote .eyebrow{display:flex;justify-content:center;margin-bottom:14px}
+.cs-quote .stars{justify-content:center;margin-bottom:22px}
+
+/* about: mission and vision */
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mv-card{padding:40px;border-radius:26px;background:#fff;border:1px solid var(--line)}
+.mv-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--green-tint);color:var(--green)}
+.mv-card .ic svg{width:22px;height:22px}
+.mv-card .mv-l{display:block;margin-top:24px;font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.mv-card h3{margin-top:12px;font-size:clamp(22px,2.1vw,28px);line-height:1.3;letter-spacing:-.025em;font-weight:600}
+.mv-card p{margin-top:16px;color:var(--muted);line-height:1.6}
+.mv-card.vision{background:var(--ink);border-color:var(--ink);color:#fff}
+.mv-card.vision .ic{background:rgba(255,255,255,.1);color:#fff}
+.mv-card.vision .mv-l{color:#6FD3AE}
+.mv-card.vision p{color:#AEB4BE}
+
+/* agencies */
+.ag-flow{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;padding:40px}
+.ag-node{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.ag-node .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface)}
+.ag-node .ic svg{width:20px;height:20px}
+.ag-node b{display:block;font-weight:600}
+.ag-node small{display:block;font-size:13.5px;color:var(--muted)}
+.ag-node.us{background:var(--ink);border-color:var(--ink);color:#fff}
+.ag-node.us .ic{background:var(--green)}
+.ag-node.us small{color:#AEB4BE}
+.ag-link{display:flex;justify-content:center;color:var(--muted)}
+.ag-link svg{width:18px;height:18px}
+.price-l.ag-price{font-size:30px}
+
+/* contact: both columns end on the same line */
+.contact-grid{align-items:stretch}
+.cform{display:flex;flex-direction:column}
+.cform form{flex:1;display:flex;flex-direction:column}
+.cform.done form{display:none}
+.cf-p{flex:1;display:flex;flex-direction:column}
+.cf-p>.fld:has(textarea){flex:1;display:flex;flex-direction:column}
+.cf-p>.fld textarea{flex:1;min-height:130px}
+.cside .office{flex:1;justify-content:center}
+
+/* searchable service dropdown: a select-like trigger; the panel below has a search box and the list */
+.combo{position:relative}
+.combo-btn{width:100%;height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line-2);border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:var(--ink);background:#fff;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.combo-btn:focus-visible,.combo.open .combo-btn{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-tint)}
+.combo-btn svg{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .2s}
+.combo.open .combo-btn svg{transform:rotate(180deg)}
+.combo-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);display:none}
+.combo.open .combo-pop{display:block}
+.combo-q{position:relative;margin-bottom:6px}
+.combo-q svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.fld .combo-q input{height:40px;padding-left:38px;font-size:14.5px;background:var(--surface);border-color:var(--line)}
+.combo ul{max-height:240px;overflow:auto;margin:0;padding:0;list-style:none}
+.combo li{padding:9px 12px;border-radius:8px;font-size:14.5px;cursor:pointer}
+.combo li[hidden]{display:none}
+.combo li:hover,.combo li.active{background:var(--surface)}
+.combo li[aria-selected="true"]{color:var(--green);font-weight:600}
+
+/* chat: the online dot sends out waves; Live chat blinks the same way */
+.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3DDC97;animation:wave 1.8s ease-out infinite}
+.pulse::after{animation-delay:.9s}
+@keyframes wave{0%{transform:scale(1);opacity:.65}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){ .pulse::before,.pulse::after{animation:none;opacity:0} }
+
+@media (max-width:980px){
+  .mv{grid-template-columns:minmax(0,1fr)}
+  .stats-in{grid-template-columns:repeat(2,1fr);gap:36px 16px}
+}
+@media (max-width:680px){
+  .mv-card{padding:28px}
+  .ag-flow{padding:20px}
+  .stats-band,.stats-band.lg{padding:44px 0}
+  .rv-static .rvc{width:100%}
+}
+.trust .it.tba .stars{color:var(--line-2)}
+
+/* ================================================================ round 4 (client notes, 9 Dec) */
+/* blinking dot on the corner of the Live chat icon (chat menu and contact page) */
+.fab-item .ic.tk,.cbox .ic.tk{position:relative}
+/* same dot as the Chat button: same size, colour and wave */
+.ic.tk>.pulse{position:absolute;top:-3px;right:-3px;box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+
+/* the avatar tab behind the Chat button is exactly as wide as the button */
+.fab-dock{align-items:stretch}
+.fab-agents{align-self:stretch;box-sizing:border-box;display:flex;justify-content:center}
+.fab-dock .fab-btn{justify-content:center}
+
+/* Our Products mega menu: product cards with a screenshot, then All products */
+.mega-products{grid-template-columns:repeat(2,minmax(0,1fr)) 240px}
+.mega-products .mc-cov{aspect-ratio:2/1;align-items:flex-start;padding:14px 14px 0}
+.mega-products .mc-cov .browser{border-radius:7px 7px 0 0}
+.mp-top{display:flex;align-items:center;gap:10px}
+.mp-top .app-ico{width:36px;height:36px;border-radius:10px}
+.mp-top>span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+@media (max-width:1100px){ .mega-products{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* client video review scenes (stand-in player): title card, the client speaking with subtitles */
+.sc-rv .st-av{width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.sc-rv .st-av .avatar{width:100%;height:100%;display:block}
+.sc-rv .stars svg{width:22px;height:22px}
+.sc-talk{position:relative;padding:0!important;justify-content:flex-end;background:#DCE3DF;overflow:hidden}
+.st-cam{position:absolute;inset:0;display:grid;place-items:end center;background:radial-gradient(70% 70% at 50% 40%,#EEF2EF,#C9D2CC)}
+.st-cam .avatar{height:88%;width:auto;aspect-ratio:1;display:block;border-radius:24px 24px 0 0}
+.st-rec{position:absolute;right:28px;top:24px;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(11,12,15,.55);color:#fff;font-size:16px;font-weight:500}
+.st-rec i{width:9px;height:9px;border-radius:50%;background:#FF4D4D}
+.st-sub{position:relative;margin:0 60px 34px;padding:12px 22px;border-radius:12px;background:rgba(11,12,15,.78);color:#fff;font-size:26px;line-height:1.35;text-align:center;max-width:820px}
+
+/* case study: the top picture is one image */
+.cs-cover-img{margin-top:56px;border-radius:32px;overflow:hidden;line-height:0}
+.cs-cover-img img{display:block;width:100%;height:auto}
+@media (max-width:680px){ .cs-cover-img{border-radius:20px;margin-top:40px} }
+
+/* case study: client feedback slides on its own when there is more than one */
+.cs-qc>.eyebrow{display:flex;justify-content:center;margin-bottom:14px}
+.cs-qc .cs-quote .stars{justify-content:center;margin-bottom:22px}
+.qc-vp{max-width:900px;margin:0 auto;overflow:hidden}
+.qc-track{display:flex;transition:transform .7s var(--ease)}
+.qc-slide{flex:0 0 100%;min-width:0;margin:0;padding:0 6px}
+.qc-dots{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.qc-dots button{width:8px;height:8px;padding:0;border-radius:99px;background:var(--line-2);transition:width .3s var(--ease),background-color .3s}
+.qc-dots button[aria-selected=true]{width:26px;background:var(--green)}
+.csp.b .qc-dots button[aria-selected=true]{background:var(--blue)}
+@media (prefers-reduced-motion:reduce){ .qc-track{transition:none} }
