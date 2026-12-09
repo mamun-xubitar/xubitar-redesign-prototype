@@ -7,6 +7,16 @@ own green for Shopify / commerce, and blue appears only where AI is shown.
 
 **Live preview:** https://mamun-xubitar.github.io/xubitar-redesign-prototype/
 
+## What changed after round 4
+
+- **Single product pages** for XPreOrder and XocialAI (`#/products/xpreorder`, `#/products/xocialai`). The Our Products menu,
+  home "Learn more" buttons, About page and the products overview ("View product") now open them directly instead of
+  scrolling the overview. Each page has: hero, numbers, who it's for, features, how it works, screens (new storefront and
+  post-editor mock-ups), use cases, works with, pricing link, user quotes, FAQ, the other product and a call to action.
+  Text lives in `content.json` → `productPages`; the template is `pageProduct()` in `_src/js/10-company.js`.
+  Quotes and numbers are placeholders until confirmed; prices are not repeated (they link to the App Store / xocialai.com).
+- Contact and job application forms now have placeholders in the Name and Email fields.
+
 ## What changed in round 4 (client feedback, 9 Dec)
 
 - Services menu: Shopify order is App, Store, Theme, Migration, Maintenance & Support; the AI overview item is no longer
@@ -73,6 +83,7 @@ own green for Shopify / commerce, and blue appears only where AI is shown.
 | Case studies | `#/case-studies` |
 | Case study (×5) | `#/case-studies/<slug>` (old `#/work/<id>` links redirect) |
 | Our Products | `#/products` |
+| Product page (×2) | `#/products/xpreorder`, `#/products/xocialai` |
 | About | `#/about` |
 | For agencies | `#/agencies` |
 | Blog (featured post, categories, pagination), article | `#/blog`, `#/blog/<slug>` |

@@ -27,6 +27,7 @@ function resolve(path){
   let m;
   if((m=path.match(/^\/services\/([\w-]+)$/))){const s=S(m[1]);if(s&&!s.pillar)return["services",()=>pageService(s),T(s.name)];}
   if((m=path.match(/^\/case-studies\/([\w-]+)$/))){const c=CASES.find(c=>c.slug===m[1]);if(c)return["cases",()=>pageCase(c),T(c.short+" case study")];}
+  if((m=path.match(/^\/products\/([\w-]+)$/))){const pr=C.products.find(x=>x.id===m[1]);if(pr)return["products",()=>pageProduct(pr),T(pr.name)];}
   if((m=path.match(/^\/work\/([\w-]+)$/))){const cs=caseOf(m[1]);return{redirect:cs?`#/case-studies/${cs.slug}`:"#/case-studies"};}
   if((m=path.match(/^\/blog\/([\w-]+)$/))){const p=C.posts.find(p=>p.slug===m[1]);if(p)return["blog",()=>pagePost(p),T(p.title)];}
   if((m=path.match(/^\/careers\/([\w-]+)$/))){const j=C.jobs.find(j=>j.slug===m[1]);if(j)return["careers",()=>pageJob(j),T(j.title)];}

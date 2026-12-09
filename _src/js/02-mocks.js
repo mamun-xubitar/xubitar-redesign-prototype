@@ -55,6 +55,35 @@ const mkXocial=()=>mk(`${appbar("XocialAI","#2950FF",'<span class="m-chip">Week 
   ${["Mon","Tue","Wed","Thu","Fri"].map((d,i)=>`<div style="display:flex;flex-direction:column;gap:.4em"><span style="font-size:.55em;color:#777;font-weight:600">${d} ${7+i}</span>
    ${[[0,1],[1],[0,2],[2],[1,0]][i].map(k=>{const n=[["LinkedIn","#0A66C2"],["Instagram","#C13584"],["X","#111"]][k];return `<div style="border-radius:.5em;box-shadow:0 0 0 1px #E6E8E5;padding:.45em;font-size:.5em;display:flex;flex-direction:column;gap:.35em"><span style="display:flex;align-items:center;gap:.4em"><i style="width:.8em;height:.8em;border-radius:.2em;background:${n[1]}"></i><b>${n[0]}</b></span><div style="aspect-ratio:16/9;border-radius:.3em;background:${k==1?"#EEE9E0":"#EEF1FF"}"></div><div class="m-ln"></div><div class="m-ln" style="width:65%"></div><span style="align-self:flex-start;background:#EBEFFF;color:#2950FF;border-radius:99em;padding:.1em .5em;font-weight:600">AI draft</span></div>`}).join("")}</div>`).join("")}</div>`);
 
+/* XPreOrder on a storefront product page: preorder button, deposit choice, ship date */
+const mkXPreStore=()=>mk(`<div style="display:flex;align-items:center;gap:1em;padding:.6em 1em;border-bottom:1px solid #EEF0EE;font-size:.7em"><b style="font-weight:700;letter-spacing:.08em">HARBOR &amp; PINE</b><span style="margin-left:auto;display:flex;gap:1em;color:#777"><span>Shop</span><span>Journal</span><span>Cart (0)</span></span></div>
+  <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:1.4em;padding:1em 1.2em">
+   <div style="background:#EFEAE2;border-radius:.7em;display:grid;place-items:center;aspect-ratio:1;max-height:15em">${cap("#3B4A3F","#2A362E")}</div>
+   <div style="display:flex;flex-direction:column;gap:.55em;font-size:.72em">
+    <span style="align-self:flex-start;background:#E3F1EB;color:#008060;border-radius:99em;padding:.2em .8em;font-weight:600;font-size:.85em">Preorder · ships Oct 14</span>
+    <b style="font-size:1.5em;font-weight:600;letter-spacing:-.02em">Waxed Trail Cap</b><span style="color:#555">$48.00</span>
+    <div class="m-ln" style="width:95%"></div><div class="m-ln" style="width:80%"></div>
+    <div style="display:flex;gap:.4em;margin-top:.3em">${["Pay in full","30% deposit now"].map((t,i)=>`<span style="flex:1;text-align:center;border-radius:.5em;padding:.5em .3em;font-weight:600;${i?"box-shadow:0 0 0 2px #008060;background:#F1F8F4;color:#006E52":"box-shadow:0 0 0 1px #DDD"}">${t}</span>`).join("")}</div>
+    <div style="display:flex;gap:.4em">${[["12","days"],["06","hrs"],["41","min"]].map(c=>`<span style="flex:1;text-align:center;background:#F6F7F5;border-radius:.5em;padding:.4em 0"><b style="font-size:1.25em">${c[0]}</b><br><small style="color:#777">${c[1]}</small></span>`).join("")}</div>
+    <span style="text-align:center;background:#008060;color:#fff;border-radius:.6em;padding:.75em;font-weight:600;margin-top:.2em">Preorder now · pay $14.40 today</span>
+    <span style="color:#777;font-size:.85em;text-align:center">Balance of $33.60 is charged before shipping</span>
+   </div></div>`);
+
+/* XocialAI post editor: AI draft, generated image, networks, approval */
+const mkXocialPost=()=>mk(`${appbar("XocialAI","#2950FF",'<span class="m-chip">Draft</span><span class="m-btn b">Approve &amp; schedule</span>')}
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:1.2em;padding:1em 1.2em;font-size:.72em">
+   <div style="display:flex;flex-direction:column;gap:.7em">
+    <span style="font-weight:600;color:#777;font-size:.9em">Post copy</span>
+    <div style="border-radius:.6em;box-shadow:0 0 0 1px #E6E8E5;padding:.9em;line-height:1.5">Our new waxed trail cap is here. Built for wet mornings and long walks, in three colours.<br><br><span style="color:#2950FF">#outdoors #newarrival</span></div>
+    <div style="display:flex;gap:.4em;flex-wrap:wrap">${[["LinkedIn","#0A66C2",1],["Instagram","#C13584",1],["Facebook","#1877F2",0],["X","#111",1]].map(n=>`<span style="display:flex;align-items:center;gap:.4em;border-radius:99em;padding:.3em .8em;box-shadow:0 0 0 1px ${n[2]?"#2950FF":"#DDD"};${n[2]?"background:#F6F8FF;font-weight:600":"color:#888"}"><i style="width:.8em;height:.8em;border-radius:.2em;background:${n[1]}"></i>${n[0]}</span>`).join("")}</div>
+    <div style="display:flex;gap:.5em;margin-top:auto"><span style="background:#2950FF;color:#fff;border-radius:.5em;padding:.5em 1em;font-weight:600">Approve</span><span style="box-shadow:0 0 0 1px #DDD;border-radius:.5em;padding:.5em 1em">Edit</span><span style="box-shadow:0 0 0 1px #DDD;border-radius:.5em;padding:.5em 1em">Regenerate</span></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:.7em">
+    <span style="font-weight:600;color:#777;font-size:.9em">Image <span style="background:#EBEFFF;color:#2950FF;border-radius:99em;padding:.1em .6em;font-weight:600;margin-left:.4em">AI image</span></span>
+    <div style="background:#EEF1FF;border-radius:.7em;display:grid;place-items:center;aspect-ratio:1">${cap("#3B4A3F","#2A362E")}</div>
+    <span style="color:#777">Scheduled for <b style="color:#111">Tue 9:00</b> · needs approval</span>
+   </div></div>`);
+
 const mkDesign=()=>mk(`${appbar("Design Centre","#0B0C0F",'<span class="m-btn">Request quote</span>')}
   <div style="padding:.8em 1em">
   <div class="wiz"><span class="d"><i>✓</i>Product</span><span class="d"><i>✓</i>Colour</span><span class="on"><i>3</i>Artwork</span><span><i>4</i>Sizes</span><span><i>5</i>Review</span></div>

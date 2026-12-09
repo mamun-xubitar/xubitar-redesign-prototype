@@ -61,7 +61,7 @@ const megaCases=()=>`<div class="mega" id="mm-cases" role="region" aria-label="C
   </div></div>`;
 const PROD_MK={xpreorder:()=>mkXPreOrder(),xocialai:()=>mkXocial()};
 const megaProducts=()=>`<div class="mega" id="mm-products" role="region" aria-label="Our Products"><div class="mega-in mega-cases mega-products">
-  ${C.products.map(p=>`<a class="mcase" href="#/products#${p.id}"><div class="mc-cov ${p.c==="b"?"b":""}"><div class="browser">${PROD_MK[p.id]?PROD_MK[p.id]():""}</div></div><span class="mp-top">${appIcon(p.icon)}<span><b>${p.name}</b><span class="tg ${p.c}">${p.kind}</span></span></span><small>${p.line}</small></a>`).join("")}
+  ${C.products.map(p=>`<a class="mcase" href="#/products/${p.id}"><div class="mc-cov ${p.c==="b"?"b":""}"><div class="browser">${PROD_MK[p.id]?PROD_MK[p.id]():""}</div></div><span class="mp-top">${appIcon(p.icon)}<span><b>${p.name}</b><span class="tg ${p.c}">${p.kind}</span></span></span><small>${p.line}</small></a>`).join("")}
   <a class="mcase all" href="#/products"><span class="dd-ic">${ic("grid")}</span><b>All products</b><small>Built, sold and supported by our team</small>${ic("arrowUR")}</a>
   </div></div>`;
 function header(){

@@ -32,7 +32,7 @@ function pageAbout(){
 
 <section class="sec s-md bg-surface"><div class="wrap">
   <div class="ab-band rv">
-    <div class="ab-prods">${C.products.map(p=>`<a href="#/products#${p.id}">${appIcon(p.icon)}<span><b>${p.name}</b><small>${p.kind}</small></span></a>`).join("")}</div>
+    <div class="ab-prods">${C.products.map(p=>`<a href="#/products/${p.id}">${appIcon(p.icon)}<span><b>${p.name}</b><small>${p.kind}</small></span></a>`).join("")}</div>
     <div><span class="eyebrow">Proof, not promises</span><h3>We build and run our own products.</h3><p>The same team, tools and process we use for client work.</p><a class="arrow-link" href="#/products">See our products ${ic("arrow")}</a></div>
   </div>
 </div></section>
@@ -102,8 +102,7 @@ ${ctaBand("Need an extra development team?","Tell us about your agency in a free
 
 /* ---------------------------------------------------------------- Our Products */
 function pageProducts(){
-  const mock={xpreorder:[mkXPreOrder,mkBundles],xocialai:[mkXocial,mkStudio]};
-  return `
+    return `
 ${pageHead("Our Products","We don’t just build apps. We run our own.","Two products built, sold and supported by our team. The best proof that we can build yours.",[["Our Products"]],{pb:40})}
 ${C.products.map((p,i)=>`<section class="sec ${i%2?"bg-surface":""} prod-sec" id="${p.id}"><div class="wrap">
   <div class="prod-hero ${i%2?"rev":""}">
@@ -112,9 +111,9 @@ ${C.products.map((p,i)=>`<section class="sec ${i%2?"bg-surface":""} prod-sec" id
       <p class="lead" style="margin-top:20px">${p.line}</p>
       <p class="muted" style="margin-top:14px">${p.desc}</p>
       ${p.rating?`<div class="prod-rate">${stars}<b>${p.rating}</b><span>from ${p.reviews} reviews on the Shopify App Store · 26 Nov 2026</span></div>`:""}
-      <div class="btns" style="margin-top:28px"><a class="btn ${p.c==="b"?"btn-blue":"btn-primary"} btn-lg" href="${p.url}" target="_blank" rel="noopener">${p.id==="xpreorder"?brand("shopify","",false):""}${p.cta} ${ic("ext")}</a></div>
+      <div class="btns" style="margin-top:28px"><a class="btn ${p.c==="b"?"btn-blue":"btn-primary"} btn-lg" href="${p.url}" target="_blank" rel="noopener">${p.id==="xpreorder"?brand("shopify","",false):""}${p.cta} ${ic("ext")}</a><a class="btn btn-outline btn-lg" href="#/products/${p.id}">View product ${ic("arrow")}</a></div>
     </div>
-    <div class="vis-panel ${p.c==="b"?"b":""} rv" style="--i:1"><div class="browser">${mock[p.id][0]()}</div></div>
+    <div class="vis-panel ${p.c==="b"?"b":""} rv" style="--i:1"><div class="browser">${PROD_SHOTS[p.id][0]()}</div></div>
   </div>
   <div class="pfeats">${p.feats.map((f,j)=>`<div class="pfeat rv" style="--i:${j%3}"><span class="ic ${p.c}">${ic(f[0])}</span><h4>${f[1]}</h4><p>${f[2]}</p></div>`).join("")}</div>
 </div></section>`).join("")}
@@ -123,6 +122,91 @@ ${C.products.map((p,i)=>`<section class="sec ${i%2?"bg-surface":""} prod-sec" id
   <a class="btn btn-dark btn-lg" href="#/services/shopify-app-development">Shopify app development ${ic("arrow")}</a>
 </div></div></section>
 ${ctaBand()}`;
+}
+
+/* ---------------------------------------------------------------- Single product page (XPreOrder, XocialAI) */
+const PROD_SHOTS={xpreorder:[mkXPreOrder,mkXPreStore],xocialai:[mkXocial,mkXocialPost]};
+function pageProduct(p){
+  const d=C.productPages[p.id], b=p.c==="b", other=C.products.find(x=>x.id!==p.id), od=C.productPages[other.id];
+  const main=b?"btn-blue":"btn-primary";
+  const shots=PROD_SHOTS[p.id];
+  return `<div class="csp prodp ${b?"b":""}">
+<section class="p-hero" style="padding-bottom:64px"><div class="wrap">
+  ${crumbs([["Our Products","#/products"],[p.name]])}
+  <div class="pp-hero">
+    <div>
+      <div class="prod-id rv">${appIcon(p.icon,"lg")}<div><span class="tg ${p.c}">${p.kind}</span><b class="pp-name">${p.name}</b></div></div>
+      <h1 class="h1 rv" style="--i:1;margin-top:26px">${d.hero}</h1>
+      <p class="lead rv" style="--i:2;margin-top:22px">${p.desc}</p>
+      ${p.rating?`<div class="prod-rate rv" style="--i:2">${stars}<b>${p.rating}</b><span>from ${p.reviews} reviews on the Shopify App Store</span></div>`:""}
+      <div class="btns rv" style="--i:3;margin-top:30px"><a class="btn ${main} btn-lg" href="${p.url}" target="_blank" rel="noopener">${p.id==="xpreorder"?brand("shopify","",false):""}${p.cta} ${ic("ext")}</a>${bookBtn(b?"Book a free demo":"Talk to the team","btn-outline btn-lg")}</div>
+    </div>
+    <div class="vis-panel pp-vis ${b?"b":""} rv" style="--i:2" role="img" aria-label="${p.name}: example screen">${device(shots[0])}</div>
+  </div>
+</div></section>
+
+${statsBand(d.stats)}
+
+<section class="sec"><div class="wrap">
+  ${secHead("Who it’s for",d.whoH,"")}
+  <div class="cs-feats">${d.who.map((w,i)=>`<div class="cs-feat rv" style="--i:${i}"><span class="ic">${ic(w[0])}</span><span class="n">0${i+1}</span><h4>${w[1]}</h4><p>${w[2]}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="sec bg-surface" id="features"><div class="wrap">
+  ${secHead("Features","Everything you need, nothing you don’t.","",{})}
+  <div class="pfeats" style="margin-top:0">${p.feats.map((f,j)=>`<div class="pfeat rv" style="--i:${j%3}"><span class="ic ${p.c}">${ic(f[0])}</span><h4>${f[1]}</h4><p>${f[2]}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="sec s-md"><div class="wrap cs-two">
+  <div class="rv"><span class="eyebrow">How it works</span><h2 class="h2" style="margin-top:16px">${d.stepsH}</h2></div>
+  <ol class="cs-steps rv" style="--i:1">${d.steps.map((a,i)=>`<li><span>0${i+1}</span><div><h4>${a[0]}</h4><p>${a[1]}</p></div></li>`).join("")}</ol>
+</div></section>
+
+<section class="sec bg-surface"><div class="wrap">
+  ${secHead("Screens",d.shotsH,"")}
+  <div class="cs-shots">${shots.map((m,i)=>`<figure class="cs-shot rv" style="--i:${i}"><div class="browser">${m()}</div><figcaption>${ic("eye")}${d.shots[i]}</figcaption></figure>`).join("")}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  ${secHead("Use cases",d.usesH,"")}
+  <div class="pp-uses">${d.uses.map((u,i)=>`<div class="pp-use rv" style="--i:${i%3}"><span class="ic">${ic("check")}</span><div><h4>${u[0]}</h4><p>${u[1]}</p></div></div>`).join("")}</div>
+</div></section>
+
+<section class="sec s-md bg-surface"><div class="wrap cs-two">
+  <div class="rv"><span class="eyebrow">Works with</span></div>
+  <div class="rv" style="--i:1"><h3 class="pp-h3">${d.techH}</h3><div class="stack">${d.tech.map(t=>`<span>${t}</span>`).join("")}</div></div>
+</div></section>
+
+<section class="sec s-md"><div class="wrap"><div class="cs-band pp-price rv">
+  <div><span class="eyebrow">${d.priceH}</span><h3>${d.price}</h3><p>Prototype note: prices are not repeated here so they can’t go out of date.</p></div>
+  <a class="btn ${b?"btn-blue":"btn-dark"} btn-lg" href="${p.url}" target="_blank" rel="noopener">${d.priceCta} ${ic("ext")}</a>
+</div></div></section>
+
+<section class="sec bg-surface"><div class="wrap"><div class="cs-qc rv"${d.quotes.length>1?` data-qc role="group" aria-roledescription="carousel" aria-label="What users say"`:""}>
+  <span class="eyebrow">What users say</span>
+  <div class="qc-vp"><div class="qc-track">${d.quotes.map((q,i)=>`<figure class="cs-quote qc-slide"${i?` aria-hidden="true"`:""}>${stars}
+    <blockquote>“${q[0]}”</blockquote>
+    <figcaption class="who"><i></i><span><b>${q[1]}</b><span>${q[2]}</span></span></figcaption>
+  </figure>`).join("")}</div></div>
+  ${d.quotes.length>1?`<div class="qc-dots" role="tablist" aria-label="Choose a quote">${d.quotes.map((q,i)=>`<button role="tab" data-qi="${i}" aria-selected="${!i}" aria-label="Quote ${i+1} of ${d.quotes.length}"></button>`).join("")}</div>`:""}
+  <p class="note-bar" style="justify-content:center">${ic("info")}Prototype note: these quotes are placeholders until real user reviews are added.</p>
+</div></div></section>
+
+<section class="sec"><div class="wrap cs-two">
+  <div class="rv"><span class="eyebrow">FAQ</span><h2 class="h2" style="margin-top:16px">${d.faqH}</h2></div>
+  <div>${faqBlock(d.faq)}</div>
+</div></section>
+
+<section class="sec s-md bg-surface"><div class="wrap">
+  <div class="cs-next">
+    <a class="nx rv" href="#/products/${other.id}"><small>Our other product</small><div class="prod-id">${appIcon(other.icon)}<h3>${other.name}</h3></div><p>${other.line}</p><span class="arrow-link">View ${other.name} ${ic("arrow")}</span></a>
+    <a class="nx alt rv" style="--i:1" href="#/services/shopify-app-development"><small>Need something custom?</small><h3>Want an app or AI tool like this for your store?</h3><p>The team that builds and runs ${p.name} builds custom Shopify apps and AI agents.</p><span class="arrow-link">Shopify app development ${ic("arrow")}</span></a>
+  </div>
+  <p style="margin-top:28px"><a class="arrow-link ink" href="#/products">${ic("chevL")}All products</a></p>
+</div></section>
+
+${ctaBand()}
+</div>`;
 }
 
 /* ---------------------------------------------------------------- Blog */
@@ -238,10 +322,10 @@ function pageJob(j){
   </div>
   <aside class="apply rv" id="apply"><h3>Apply for this role</h3>
     <form class="form-stack" data-fake="Application received (prototype: nothing was sent). We reply within a week.">
-      <div class="fld"><label for="ap-n">Full name</label><input id="ap-n" required autocomplete="name"></div>
-      <div class="fld"><label for="ap-e">Email</label><input id="ap-e" type="email" required autocomplete="email"></div>
+      <div class="fld"><label for="ap-n">Full name</label><input id="ap-n" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="fld"><label for="ap-e">Email</label><input id="ap-e" type="email" required autocomplete="email" placeholder="you@example.com"></div>
       <div class="fld"><label for="ap-l">CV or portfolio link</label><input id="ap-l" type="url" placeholder="https://"></div>
-      <div class="fld"><label for="ap-m">Why this role? <span class="opt">Optional</span></label><textarea id="ap-m"></textarea></div>
+      <div class="fld"><label for="ap-m">Why this role? <span class="opt">Optional</span></label><textarea id="ap-m" placeholder="A few lines about you and why this role fits"></textarea></div>
       <button class="btn btn-primary" type="submit">Send application</button>
       <small class="muted">We use your details only for this application. <a class="ul" href="#/privacy">Privacy policy</a></small>
     </form></aside>
@@ -258,7 +342,7 @@ ${pageHead("Contact","Contact our team.","Message us on WhatsApp, send an email,
   <div class="cform rv" id="cform">
     <form id="cf" novalidate>
       <div class="cf-p">
-        <div class="two"><div class="fld"><label for="c-n">Name</label><input id="c-n" required autocomplete="name"></div><div class="fld"><label for="c-e">Email</label><input id="c-e" type="email" required autocomplete="email"></div></div>
+        <div class="two"><div class="fld"><label for="c-n">Name</label><input id="c-n" required autocomplete="name" placeholder="Your full name"></div><div class="fld"><label for="c-e">Email</label><input id="c-e" type="email" required autocomplete="email" placeholder="you@yourstore.com"></div></div>
         <div class="fld"><span class="lbl" id="c-s-l">Service needed</span><div class="combo" data-combo>
           <input type="hidden" name="service" value="${svc[0]}">
           <button type="button" class="combo-btn" id="c-s" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="c-s-l c-s"><span class="combo-v">${svc[0]}</span>${ic("chevD")}</button>

@@ -1328,6 +1328,28 @@ a.biz-c .arrow-link{margin-top:auto;padding-top:10px}
 .pfeat h4{font-size:16.5px;font-weight:600;letter-spacing:-.015em;margin-top:6px}
 .pfeat p{font-size:14.5px;color:var(--muted);line-height:1.5}
 
+/* single product page */
+.pp-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;margin-top:8px}
+.pp-hero .h1{font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.04em;font-weight:600}
+.pp-name{display:block;font-size:26px;font-weight:600;letter-spacing:-.025em}
+.pp-vis{padding:44px 36px}
+.pp-vis .device{width:100%}
+.pp-h3{font-size:25px;letter-spacing:-.028em;font-weight:600;line-height:1.2}
+.pp-uses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pp-use{display:flex;gap:16px;padding:26px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.pp-use .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green-tint);color:var(--green)}
+.pp-use .ic svg{width:16px;height:16px}
+.prodp.b .pp-use .ic{background:var(--blue-tint);color:var(--blue)}
+.pp-use h4{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.pp-use p{margin-top:6px;font-size:14.5px;color:var(--muted);line-height:1.5}
+.pp-price h3{font-size:24px}
+.nx .prod-id{gap:14px}
+.nx .prod-id .app-ico{width:44px;height:44px}
+.fld ::placeholder,.fld input::placeholder,.fld textarea::placeholder{color:var(--muted-2);opacity:1}
+@media (max-width:1140px){ .pp-hero{gap:40px} .pp-uses{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:980px){ .pp-hero{grid-template-columns:minmax(0,1fr)} .pp-vis{padding:28px 20px} }
+@media (max-width:680px){ .pp-uses{grid-template-columns:minmax(0,1fr)} .pp-use{padding:22px} }
+
 /* ---------- blog ---------- */
 .pcov{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:var(--ink);background:var(--green-tint);background-image:radial-gradient(rgba(0,128,96,.16) 1px,transparent 1.2px);background-size:18px 18px}
 .pcov.b{background-color:var(--blue-tint);background-image:radial-gradient(rgba(41,80,255,.16) 1px,transparent 1.2px)}

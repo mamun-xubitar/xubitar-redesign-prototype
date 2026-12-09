@@ -100,13 +100,13 @@ ${statsBand(homeStats())}
     <div class="prodc rv">
       <div class="top">${appIcon("xpreorder","md")}<div><b>XPreOrder</b><small>${stars} 5.0 · Shopify App Store</small></div></div>
       <p>Preorders with deposits, partial payments, countdowns, email updates and multiple languages. A public Shopify app, built and run by us.</p>
-      <div class="btns"><a class="btn btn-primary" href="https://apps.shopify.com/xpreorder" target="_blank" rel="noopener">Install on Shopify ${ic("ext")}</a><a class="btn btn-outline" href="#/products">Learn more</a></div>
+      <div class="btns"><a class="btn btn-primary" href="https://apps.shopify.com/xpreorder" target="_blank" rel="noopener">Install on Shopify ${ic("ext")}</a><a class="btn btn-outline" href="#/products/xpreorder">Learn more</a></div>
       <div class="vis"><div class="browser">${mkXPreOrder()}</div></div>
     </div>
     <div class="prodc rv" style="--i:1">
       <div class="top">${appIcon("xocialai","md")}<div><b>XocialAI</b><small>AI social media manager</small></div></div>
       <p>Writes, designs and schedules posts on all major networks, with an optional approval step before anything goes live.</p>
-      <div class="btns"><a class="btn btn-blue" href="https://xocialai.com/" target="_blank" rel="noopener">Visit xocialai.com ${ic("ext")}</a><a class="btn btn-outline" href="#/products#xocialai">Learn more</a></div>
+      <div class="btns"><a class="btn btn-blue" href="https://xocialai.com/" target="_blank" rel="noopener">Visit xocialai.com ${ic("ext")}</a><a class="btn btn-outline" href="#/products/xocialai">Learn more</a></div>
       <div class="vis"><div class="browser">${mkXocial()}</div></div>
     </div>
   </div>

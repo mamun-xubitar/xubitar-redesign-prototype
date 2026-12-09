@@ -203,6 +203,291 @@
      "q": ["Clear plan, a fixed quote and a demo every week. No surprises.", "Our team edits every page now, without calling a developer."]}
   },
 
+  "productPages": {
+   "xpreorder": {
+    "hero": "Sell products before they’re in stock, and get paid up front.",
+    "stats": [
+     [
+      "5.0",
+      "Shopify App Store rating"
+     ],
+     [
+      "3",
+      "ways to take payment: full, deposit, pay later"
+     ],
+     [
+      "0",
+      "lines of theme code to add"
+     ],
+     [
+      "100%",
+      "built and supported by Xubitar"
+     ]
+    ],
+    "whoH": "Made for stores that sell before the stock arrives.",
+    "who": [
+     [
+      "rocket",
+      "Product launches",
+      "Open orders weeks before launch day and see real demand before you place the stock order."
+     ],
+     [
+      "box",
+      "Out-of-stock bestsellers",
+      "Keep selling when a product sells out, instead of losing the customer to a “Sold out” button."
+     ],
+     [
+      "clock",
+      "Made-to-order brands",
+      "Take a deposit now, make the item, and collect the rest when it’s ready to ship."
+     ]
+    ],
+    "stepsH": "Live on your store in four steps.",
+    "steps": [
+     [
+      "Install from the Shopify App Store",
+      "Add XPreOrder to your store. It opens inside Shopify admin, so there is nothing else to log in to."
+     ],
+     [
+      "Create a campaign",
+      "Choose the products, the ship date and how customers pay: in full, a deposit now, or later."
+     ],
+     [
+      "Add the block in the theme editor",
+      "Place the Preorder block on your product page. No code, and it follows your theme’s style."
+     ],
+     [
+      "Customers order, you ship",
+      "Orders arrive in Shopify as usual. Customers get automatic emails until their order ships."
+     ]
+    ],
+    "shotsH": "Inside the app, and on your store.",
+    "shots": [
+     "The campaign manager in Shopify admin",
+     "The preorder button, deposit and ship date on the product page"
+    ],
+    "usesH": "One app, many ways to preorder.",
+    "uses": [
+     [
+      "Full payment preorders",
+      "Charge the full price at checkout and ship when stock lands."
+     ],
+     [
+      "Deposits & partial payments",
+      "Take a percentage now and send a payment link for the balance."
+     ],
+     [
+      "Pay later",
+      "Reserve the item now and charge when it ships."
+     ],
+     [
+      "Back-in-stock selling",
+      "Switch a product to preorder automatically when it hits zero stock."
+     ],
+     [
+      "Scheduled campaigns",
+      "Set start and end dates so a campaign opens and closes on its own."
+     ],
+     [
+      "Multi-market stores",
+      "Show text in the customer’s language on every market you sell in."
+     ]
+    ],
+    "techH": "Works the way Shopify stores already work.",
+    "tech": [
+     "Online Store 2.0 themes",
+     "Theme app extension",
+     "Shopify checkout",
+     "Shopify Markets",
+     "Customer email notifications",
+     "Shopify admin (embedded app)"
+    ],
+    "priceH": "Pricing and free trial",
+    "price": "Plans, prices and the free trial are on the Shopify App Store listing, so they are always up to date.",
+    "priceCta": "See plans on the App Store",
+    "quotes": [
+     [
+      "Setting up a preorder campaign took minutes, and the deposit option paid for our next production run.",
+      "Store owner",
+      "Apparel brand"
+     ],
+     [
+      "The countdown on the product page and the shipping emails mean we answer far fewer “where is my order?” messages.",
+      "Ecommerce manager",
+      "Home goods store"
+     ]
+    ],
+    "faqH": "Questions merchants ask before installing.",
+    "faq": [
+     [
+      "Will it slow down my store?",
+      "No. XPreOrder uses a theme app block, which Shopify loads efficiently, instead of scripts injected into your theme."
+     ],
+     [
+      "Can I take a deposit instead of full payment?",
+      "Yes. Choose a percentage or a fixed amount to collect now, and the balance is collected before you ship."
+     ],
+     [
+      "Does it work with my theme?",
+      "It works with any Online Store 2.0 theme. You place the block in the theme editor and style it to match."
+     ],
+     [
+      "Can customers see when their order will ship?",
+      "Yes. The ship date and an optional countdown show on the product page, and customers get an email when the order ships."
+     ],
+     [
+      "Which languages does it support?",
+      "Storefront text and emails can be set per language, so each market sees its own."
+     ],
+     [
+      "Who supports it?",
+      "The same team that built it. You are never routed to a stranger, and we update it when Shopify changes."
+     ]
+    ]
+   },
+   "xocialai": {
+    "hero": "An AI social media manager that writes, designs and schedules for you.",
+    "stats": [
+     [
+      "4",
+      "networks from one calendar"
+     ],
+     [
+      "1",
+      "brand voice, learned from your site"
+     ],
+     [
+      "3",
+      "steps: draft, approve, schedule"
+     ],
+     [
+      "100%",
+      "your approval before anything goes live (optional)"
+     ]
+    ],
+    "whoH": "Made for people who have no time to post, but need to.",
+    "who": [
+     [
+      "store",
+      "Small brands and stores",
+      "Turn your products and news into a steady stream of posts without hiring a social media manager."
+     ],
+     [
+      "briefcase",
+      "Agencies and freelancers",
+      "Run many clients from one account, each with their own voice, calendar and approvals."
+     ],
+     [
+      "user",
+      "Founders and teams",
+      "Stay visible on LinkedIn and X in a few minutes a week, in your own voice."
+     ]
+    ],
+    "stepsH": "From a blank calendar to a full week of posts.",
+    "steps": [
+     [
+      "Connect your brand",
+      "Add your website, products and social accounts. XocialAI learns your voice, products and tone from them."
+     ],
+     [
+      "Review the week",
+      "It drafts posts and creates matching images. You edit, approve or reject each one."
+     ],
+     [
+      "Schedule everywhere",
+      "Approved posts go out on LinkedIn, Instagram, Facebook and X at the times you choose."
+     ],
+     [
+      "See what worked",
+      "Weekly reports show what performed and suggest ideas for the next week."
+     ]
+    ],
+    "shotsH": "The calendar and the post editor.",
+    "shots": [
+     "The weekly calendar across all networks",
+     "Editing and approving an AI draft before it goes live"
+    ],
+    "usesH": "What teams use it for.",
+    "uses": [
+     [
+      "Weekly content plans",
+      "A full week of posts drafted in one go, ready to review."
+     ],
+     [
+      "Product and launch posts",
+      "Posts built from your product pages, with images that fit your brand."
+     ],
+     [
+      "Thought leadership",
+      "LinkedIn and X posts in your voice, based on your ideas and past posts."
+     ],
+     [
+      "Client work for agencies",
+      "Separate workspaces, voices and approvals for each client."
+     ],
+     [
+      "Approval workflows",
+      "Nothing goes live until the right person approves it."
+     ],
+     [
+      "Reporting",
+      "Simple weekly reports you can send to a client or your team."
+     ]
+    ],
+    "techH": "Publishes where your customers are.",
+    "tech": [
+     "LinkedIn",
+     "Instagram",
+     "Facebook",
+     "X",
+     "Approval workflow",
+     "Team workspaces"
+    ],
+    "priceH": "Pricing and free trial",
+    "price": "XocialAI plans and prices are always up to date on xocialai.com.",
+    "priceCta": "See pricing on xocialai.com",
+    "quotes": [
+     [
+      "It drafts a week of posts in our tone in a few minutes. We just approve the ones we like.",
+      "Founder",
+      "Online store"
+     ],
+     [
+      "Having approvals built in means clients are comfortable letting the AI write.",
+      "Account manager",
+      "Marketing agency"
+     ]
+    ],
+    "faqH": "Questions teams ask before they start.",
+    "faq": [
+     [
+      "Will it sound like us?",
+      "XocialAI learns from your website, products and past posts, and you can edit its style. Every draft can be reviewed before it goes live."
+     ],
+     [
+      "Can I approve posts before they are published?",
+      "Yes. The approval step is optional. Turn it on and nothing is published without a person saying yes."
+     ],
+     [
+      "Which networks does it post to?",
+      "LinkedIn, Instagram, Facebook and X, from one calendar."
+     ],
+     [
+      "Does it make the images too?",
+      "Yes. It creates on-brand images for each post, and you can replace them with your own."
+     ],
+     [
+      "Can I manage several brands or clients?",
+      "Yes. Team workspaces keep each brand’s voice, calendar and roles separate."
+     ],
+     [
+      "Is my content used to train AI models?",
+      "No. Your content is used only to write and schedule your own posts."
+     ]
+    ]
+   }
+  },
+
   "products": [
     {"id": "xpreorder", "name": "XPreOrder", "kind": "Shopify app", "c": "g", "icon": "xpreorder", "rating": "5.0", "reviews": "2", "url": "https://apps.shopify.com/xpreorder", "cta": "Install on Shopify",
      "line": "Preorders, deposits and partial payments for Shopify stores.",
